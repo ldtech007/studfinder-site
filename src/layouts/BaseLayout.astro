@@ -227,7 +227,10 @@ const appStoreHref = getAppStoreUrl(locale);
 </script>
 <script is:inline>
 (function(){try{
-  if(localStorage.getItem('studfinder-lang'))return;
+  var saved=localStorage.getItem('studfinder-lang');
+  var lang=null;
+  if(saved&&['en','ja','ko','es','de','fr','pt-br','zh-tw','zh-cn'].indexOf(saved)>-1){lang=saved;}
+  else{
   var nav=(navigator.language||(navigator.languages&&navigator.languages[0])||'').toLowerCase();
   var lang='en';
   if(nav.indexOf('hant')!==-1)lang='zh-tw';
@@ -238,7 +241,8 @@ const appStoreHref = getAppStoreUrl(locale);
   else{var p=nav.split('-')[0];
     if(p==='ja')lang='ja';else if(p==='ko')lang='ko';else if(p==='es')lang='es';
     else if(p==='de')lang='de';else if(p==='fr')lang='fr';else if(p==='pt')lang='pt-br';}
-  if(lang==='en')return;
+  }
+  if(!lang||lang==='en')return;
   var path=location.pathname;
   if(path==='/'||path===''){location.replace('/'+lang+'/');return;}
   var m=path.match(/^\/guides\/([^\/]+)\/?$/);
