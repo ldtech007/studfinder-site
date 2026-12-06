@@ -173,5 +173,57 @@ const appStoreHref = getAppStoreUrl(locale);
         } catch (_) {}
       })();
     </script>
-  </body>
+  <div class="qr-dl" id="qrDl" role="dialog" aria-modal="true">
+  <div class="qr-dl-card">
+    <button class="qr-dl-x" type="button" data-qr-close aria-label="Close">&times;</button>
+    <h3 id="qrDlTitle"></h3>
+    <img class="qr-dl-img" src="/appstore-qr.png" alt="App Store QR code" width="220" height="220" />
+    <p id="qrDlText"></p>
+    <a class="qr-dl-open" id="qrDlOpen" href="#" target="_blank" rel="noopener"></a>
+  </div>
+</div>
+<style>
+.qr-dl{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,10,15,.55);align-items:center;justify-content:center;padding:20px}
+.qr-dl.open{display:flex}
+.qr-dl-card{position:relative;background:#fff;color:#111;border-radius:18px;max-width:340px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.qr-dl-card h3{margin:0 32px 14px;font-size:19px;line-height:1.35}
+.qr-dl-card p{margin:12px 0 16px;font-size:14px;line-height:1.55;color:#444}
+.qr-dl-img{width:220px;height:220px;display:block;margin:0 auto}
+.qr-dl-x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#666;padding:4px}
+.qr-dl-open{display:inline-block;font-size:14px;font-weight:600;color:#0a6cff;text-decoration:none}
+.qr-dl-open:hover{text-decoration:underline}
+@media (prefers-color-scheme: dark){.qr-dl-card{background:#1c1c22;color:#f2f2f5}.qr-dl-card p{color:#b9b9c4}.qr-dl-x{color:#999}}
+</style>
+<script is:inline>
+(function(){
+  if(/MicroMessenger/i.test(navigator.userAgent))return;
+  if(!(window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches))return;
+  var T={
+   'en':['Download on your iPhone','Scan this QR code with your iPhone camera to open this app in the App Store.','Open the App Store page in your browser instead'],
+   'zh-cn':['用 iPhone 扫码下载','用 iPhone 相机扫一扫，即可在 App Store 打开本应用的下载页。','或在浏览器中打开 App Store 页面'],
+   'zh-tw':['用 iPhone 掃碼下載','用 iPhone 相機掃一掃，即可在 App Store 開啟本應用程式的下載頁。','或在瀏覽器中開啟 App Store 頁面'],
+   'ja':['iPhoneでスキャンしてダウンロード','iPhoneのカメラでこのQRコードをスキャンすると、App Storeでこのアプリが開きます。','代わりにブラウザでApp Storeページを開く'],
+   'ko':['iPhone으로 스캔해 다운로드','iPhone 카메라로 이 QR 코드를 스캔하면 App Store에서 이 앱이 열립니다.','대신 브라우저에서 App Store 페이지 열기'],
+   'es':['Descárgala con tu iPhone','Escanea este código QR con la cámara de tu iPhone para abrir esta app en el App Store.','Abrir la página del App Store en tu navegador'],
+   'de':['Mit dem iPhone herunterladen','Scanne diesen QR-Code mit der iPhone-Kamera, um diese App im App Store zu öffnen.','Stattdessen die App-Store-Seite im Browser öffnen'],
+   'fr':['Téléchargez avec votre iPhone','Scannez ce QR code avec l’appareil photo de votre iPhone pour ouvrir cette app dans l’App Store.','Ouvrir plutôt la page App Store dans votre navigateur'],
+   'pt-br':['Baixe com seu iPhone','Escaneie este QR code com a câmera do iPhone para abrir este app na App Store.','Abrir a página da App Store no navegador']
+  };
+  var l=(document.documentElement.lang||'en').toLowerCase(),k='en';
+  if(l.indexOf('zh')===0){k=(l.indexOf('tw')>-1||l.indexOf('hant')>-1||l.indexOf('hk')>-1||l.indexOf('mo')>-1)?'zh-tw':'zh-cn';}
+  else{var p=l.split('-')[0];if(p==='pt')k='pt-br';else if(T[p])k=p;}
+  var s=T[k],modal=document.getElementById('qrDl');
+  if(!modal)return;
+  document.getElementById('qrDlTitle').textContent=s[0];
+  document.getElementById('qrDlText').textContent=s[1];
+  var open=document.getElementById('qrDlOpen');open.textContent=s[2];
+  function close(){modal.classList.remove('open');}
+  document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();open.href=a.href;modal.classList.add('open');});
+  });
+  modal.addEventListener('click',function(e){if(e.target===modal||e.target.closest('[data-qr-close]'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
 </html>
