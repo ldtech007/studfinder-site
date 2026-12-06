@@ -65,7 +65,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'detector',
     badge: 'Detector • Wall Scanning',
     shortTitle: 'Find Wall Studs with iPhone',
-    title: 'How to Find Wall Studs Using Your iPhone Magnetometer',
+    title: 'Find Wall Studs with Your iPhone Magnetometer',
     excerpt:
       'Step-by-step technique to locate drywall screws, nails, and steel studs using Core Motion magnetic-field readings without false spikes.',
     readTime: '3 min read',
@@ -112,7 +112,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'detector',
     badge: 'Detector • Signal Processing',
     shortTitle: 'Baseline & Noise Calibration',
-    title: 'Magnetic Field Baseline Calibration & Noise Filtering Explained',
+    title: 'Magnetic Baseline Calibration & Filtering',
     excerpt:
       'Why StudFinder separates system magnetometer calibration from the on-site baseline, and when to tap Re-Zero during a scan.',
     readTime: '3 min read',
@@ -154,7 +154,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'detector',
     badge: 'Detector • Wall Types',
     shortTitle: 'Metal Studs vs. Fasteners',
-    title: 'Drywall Screws, Nails & Metal Studs: What You Actually Detect',
+    title: 'Screws, Nails & Metal Studs Explained',
     excerpt:
       'How to tell a continuous steel stud apart from isolated drywall screws in wood framing, and why brick/concrete behaves differently.',
     readTime: '3 min read',
@@ -196,7 +196,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'detector',
     badge: 'Detector • Accuracy',
     shortTitle: 'Avoid False Positives',
-    title: 'Avoiding False Positives: MagSafe Cases, Speakers & Corner Beads',
+    title: 'False Positives: MagSafe & Corner Beads',
     excerpt:
       'Common sources of magnetic interference inside homes and how StudFinder’s pause, cooldown, and rescan workflow filters them out.',
     readTime: '2 min read',
@@ -238,7 +238,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'level',
     badge: 'Bubble Level • Alignment',
     shortTitle: 'Dual-Axis Bubble Level',
-    title: 'Using the Dual-Axis Bubble Level for Shelves, Frames & Appliances',
+    title: 'Dual-Axis Level: Shelves, Frames, Appliances',
     excerpt:
       'Read simultaneous X and Y tilt angles from Core Motion gravity vectors to level floating shelves, picture frames, and furniture.',
     readTime: '2 min read',
@@ -280,7 +280,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'level',
     badge: 'Bubble Level • Calibration',
     shortTitle: 'Calibrate for Camera Bump',
-    title: 'Calibrating Your iPhone Level & Accounting for the Camera Bump',
+    title: 'Calibrate iPhone Level & the Camera Bump',
     excerpt:
       'How to set a custom reference surface in StudFinder so your iPhone camera bump never skews your shelf or table measurements.',
     readTime: '2 min read',
@@ -322,7 +322,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'ruler',
     badge: 'Ruler • Physical Scale',
     shortTitle: 'Calibrate Screen Ruler',
-    title: 'How to Calibrate the On-Screen Ruler (0–100 cm & 1/8 in)',
+    title: 'Screen Ruler Calibration (cm & 1/8 in)',
     excerpt:
       'Measure screws, drill bits, and hardware accurately using the scrollable dual-side ruler and physical ruler calibration.',
     readTime: '3 min read',
@@ -364,7 +364,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'ruler',
     badge: 'Angle Tool • Camera & Photos',
     shortTitle: 'Measure Angles in Photos',
-    title: 'Measuring Angles in Camera View & Saved Photos (0–180°)',
+    title: 'Measure Angles in Camera & Photos (0–180°)',
     excerpt:
       'Overlay multiple 3-point angles on live camera previews, frozen frames, or Photo Library images with EXIF-safe coordinate mapping.',
     readTime: '3 min read',
@@ -406,7 +406,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'watermark',
     badge: 'Watermark Cam • Field Notes',
     shortTitle: 'Watermark Camera Logs',
-    title: 'Documenting Wall Scans & Site Work with the Watermark Camera',
+    title: 'Document Wall Scans with the Watermark Camera',
     excerpt:
       'Stamp date, time, and custom project notes directly onto high-resolution inspection photos saved locally to your iPhone.',
     readTime: '2 min read',
@@ -448,7 +448,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'watermark',
     badge: 'Watermark Cam • Privacy',
     shortTitle: 'Location Watermark Privacy',
-    title: 'Optional Location Watermarks & On-Device Privacy Explained',
+    title: 'Optional Location Watermarks & Privacy',
     excerpt:
       'Why location watermarks are off by default, how Apple reverse geocoding works, and how to control what appears on shared photos.',
     readTime: '2 min read',
@@ -490,7 +490,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'safety',
     badge: 'Safety • Comparison',
     shortTitle: 'iPhone vs. Dedicated Finder',
-    title: 'iPhone Magnetometer vs. Dedicated Capacitance Stud Finders',
+    title: 'iPhone Magnetometer vs. Dedicated Stud Finders',
     excerpt:
       'An honest comparison of what your iPhone’s built-in magnetometer can do versus dedicated electronic wall scanners.',
     readTime: '3 min read',
@@ -532,7 +532,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'safety',
     badge: 'Safety • Pre-Drilling',
     shortTitle: 'Pre-Drilling Safety Checklist',
-    title: 'Pre-Drilling Safety Checklist: Wires, Pipes & Load-Bearing Walls',
+    title: 'Before You Drill: Wires, Pipes & Walls',
     excerpt:
       'Essential safety habits before drilling into drywall, plaster, or masonry — what a phone can check and what requires pro tools.',
     readTime: '3 min read',
