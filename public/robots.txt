@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studfinder.sq523939755.workers.dev/sitemap-index.xml
+Sitemap: https://studfinder.ldtiger.com/sitemap-index.xml
