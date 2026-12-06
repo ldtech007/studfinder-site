@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studfinder.sq523939755.workers.dev/sitemap-index.xml

@@ -1,0 +1,14 @@
+---
+import GuidePage from '../../components/GuidePage.astro';
+import { GUIDE_SLUGS } from '../../data/guides';
+
+export function getStaticPaths() {
+  return GUIDE_SLUGS.map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<GuidePage locale="en" slug={slug} />

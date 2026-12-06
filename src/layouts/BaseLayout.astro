@@ -1,0 +1,177 @@
+---
+import '../styles/global.css';
+import {
+  LOCALES,
+  SITE_URL,
+  APP_STORE_CN_URL,
+  PRIVACY_URL,
+  TERMS_URL,
+  getAppStoreUrl,
+  getLocaleMeta,
+  localePath,
+  type LocaleCode,
+} from '../i18n/locales';
+import { getUiCopy } from '../i18n/ui';
+
+interface Props {
+  locale: LocaleCode;
+  title: string;
+  description: string;
+  subPath?: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { locale, title, description, subPath = '/', jsonLd = [] } = Astro.props;
+const meta = getLocaleMeta(locale);
+const ui = getUiCopy(locale);
+const canonical = `${SITE_URL}${localePath(locale, subPath)}`;
+const homeHref = localePath(locale, '/');
+const appStoreHref = getAppStoreUrl(locale);
+---
+
+<!doctype html>
+<html lang={meta.hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/app-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${localePath('en', subPath)}`} />
+    {
+      LOCALES.map((loc) => (
+        <link
+          rel="alternate"
+          hreflang={loc.hreflang}
+          href={`${SITE_URL}${localePath(loc.code, subPath)}`}
+        />
+      ))
+    }
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      LOCALES.filter((l) => l.code !== locale).map((loc) => (
+        <meta property="og:locale:alternate" content={loc.ogLocale} />
+      ))
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {
+      jsonLd.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap nav">
+        <a class="logo" href={homeHref}>
+          <img alt="StudFinder app icon" height="38" src="/app-icon.png" width="38" />
+          StudFinder
+        </a>
+        <nav aria-label="Main" class="nav-links">
+          <a href={`${homeHref}#guides`}>{ui.navGuides}</a>
+          <a class="hide-m" href={`${homeHref}#how`}>{ui.navHow}</a>
+          <a class="hide-m" href={`${homeHref}#pricing`}>{ui.navPricing}</a>
+          <a class="btn btn-dark" href={appStoreHref} data-appstore-link rel="noopener" target="_blank">
+            {ui.navGetApp}
+          </a>
+          <details class="lang-switcher">
+            <summary>
+              <span class="lang-label">{meta.label}</span>
+              <span class="lang-code">{meta.shortCode}</span>
+              <span aria-hidden="true">▾</span>
+            </summary>
+            <div class="lang-menu">
+              {
+                LOCALES.map((loc) => (
+                  <a
+                    href={localePath(loc.code, subPath)}
+                    aria-current={loc.code === locale ? 'page' : undefined}
+                    data-lang={loc.code}
+                  >
+                    {loc.label}
+                  </a>
+                ))
+              }
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>
+          <strong style="color:var(--ink)">StudFinder</strong> — {ui.footerTagline} • LDTech
+        </span>
+        <span>
+          <a href={PRIVACY_URL} rel="noopener" style="font-weight:600" target="_blank">
+            {ui.footerPrivacy}
+          </a>
+          {' · '}
+          <a href={TERMS_URL} rel="noopener" style="font-weight:600" target="_blank">
+            {ui.footerTerms}
+          </a>
+          {' · '}
+          <a
+            href={appStoreHref}
+            data-appstore-link
+            rel="noopener"
+            style="font-weight:700;color:var(--brand-dark)"
+            target="_blank"
+          >
+            {ui.footerDownload}
+          </a>
+        </span>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{ cnStoreUrl: APP_STORE_CN_URL }}>
+      document.querySelectorAll('.lang-menu a[data-lang]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          try {
+            localStorage.setItem('studfinder-lang', el.getAttribute('data-lang') || 'en');
+          } catch (_) {}
+        });
+      });
+      (function () {
+        try {
+          var lang = (navigator.language || '').toLowerCase();
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          var isCnUser =
+            lang === 'zh-cn' ||
+            lang === 'zh-hans' ||
+            lang.startsWith('zh-hans-') ||
+            tz === 'Asia/Shanghai' ||
+            tz === 'Asia/Chongqing' ||
+            tz === 'Asia/Harbin' ||
+            tz === 'Asia/Urumqi';
+          if (isCnUser) {
+            document.querySelectorAll('a[data-appstore-link]').forEach(function (a) {
+              a.setAttribute('href', cnStoreUrl);
+            });
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { LOCALES, type LocaleCode } from '../../../i18n/locales';
+import { GUIDE_SLUGS } from '../../../data/guides';
+
+export function getStaticPaths() {
+  const nonEn = LOCALES.filter((l) => l.code !== 'en');
+  return nonEn.flatMap((l) =>
+    GUIDE_SLUGS.map((slug) => ({
+      params: { lang: l.code, slug },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.params;
+---
+
+<GuidePage locale={lang as LocaleCode} slug={slug} />

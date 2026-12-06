@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  SITE_URL,
+  getAppStoreUrl,
+  localePath,
+  type LocaleCode,
+} from '../i18n/locales';
+import { getUiCopy } from '../i18n/ui';
+import { getGuideBySlug, getRelatedGuides } from '../data/guides';
+
+interface Props {
+  locale: LocaleCode;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const ui = getUiCopy(locale);
+const guide = getGuideBySlug(locale, slug);
+if (!guide) {
+  throw new Error(`Unknown guide slug: ${slug}`);
+}
+const related = getRelatedGuides(locale, slug, 3);
+const subPath = `/guides/${slug}`;
+const pageUrl = `${SITE_URL}${localePath(locale, subPath)}`;
+const homeHref = localePath(locale, '/');
+const appStoreHref = getAppStoreUrl(locale);
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'StudFinder',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'iOS 17 or later',
+  url: pageUrl,
+  downloadUrl: appStoreHref,
+  description: guide.excerpt,
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: guide.title,
+  description: guide.excerpt,
+  step: guide.steps.map((s) => ({
+    '@type': 'HowToStep',
+    name: s.title,
+    text: s.body,
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${guide.title} — StudFinder`}
+  description={guide.excerpt}
+  subPath={subPath}
+  jsonLd={[softwareSchema, howToSchema, faqSchema]}
+>
+  <article class="art-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={homeHref}>StudFinder</a>
+      <span aria-hidden="true">/</span>
+      <a href={`${homeHref}#guides`}>{ui.navGuides}</a>
+      <span aria-hidden="true">/</span>
+      <span>{guide.shortTitle}</span>
+    </nav>
+
+    <div class="art-hero">
+      <span class="mode-tag">{guide.badge}</span>
+      <h1>{guide.title}</h1>
+      <p class="lead">{guide.excerpt}</p>
+      <div class="meta-row">
+        <span>{guide.readTime}</span>
+        <span>{guide.specPill}</span>
+        <span>iOS 17+</span>
+        <span>100% On-Device</span>
+      </div>
+
+      <div class="spec-grid">
+        {
+          guide.specs.map((spec) => (
+            <div class="spec-cell">
+              <small>{spec.label}</small>
+              <strong>{spec.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="steps-stack">
+      {
+        guide.steps.map((step, idx) => (
+          <section class="step">
+            <span class="step-num">{idx + 1}</span>
+            <h2>{step.title}</h2>
+            <p>{step.body}</p>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="note-box">
+      <h3>{ui.guideChecklistTitle}</h3>
+      <ul>
+        {guide.checklist.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    {
+      guide.faqs.length > 0 && (
+        <section class="block" style="padding:36px 0 12px" aria-labelledby="guide-faq-heading">
+          <h2 class="title" id="guide-faq-heading" style="font-size:26px;margin-bottom:14px">FAQ</h2>
+          <div class="faq-list">
+            {guide.faqs.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="callout-card" style="margin-top:28px">
+      <div>
+        <h2>{ui.calloutTitle}</h2>
+        <p>{ui.calloutDesc}</p>
+      </div>
+      <a class="btn btn-gold" href={appStoreHref} data-appstore-link rel="noopener" target="_blank">
+        {ui.ctaDownloadNow}
+      </a>
+    </div>
+
+    <section class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">{ui.keepReading}</h2>
+      <div class="guides-grid">
+        {
+          related.map((item) => (
+            <a class="guide-card" href={localePath(locale, `/guides/${item.slug}`)}>
+              <span class={`guide-cover cat-${item.category}`}>
+                <span class="plat">{item.badge}</span>
+                <span class="big">{item.shortTitle}</span>
+              </span>
+              <span class="guide-body">
+                <span class="meta-row">
+                  <span>{item.readTime}</span>
+                  <span>{item.specPill}</span>
+                </span>
+                <p>{item.excerpt}</p>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,464 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  SITE_URL,
+  getAppStoreUrl,
+  localePath,
+  type LocaleCode,
+} from '../i18n/locales';
+import { getUiCopy } from '../i18n/ui';
+import { getGuidesForLocale, type GuideCategory } from '../data/guides';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const ui = getUiCopy(locale);
+const guides = getGuidesForLocale(locale);
+const pageUrl = `${SITE_URL}${localePath(locale, '/')}`;
+const appStoreHref = getAppStoreUrl(locale);
+
+const categories: { id: 'all' | GuideCategory; label: string }[] = [
+  { id: 'all', label: ui.catAll },
+  { id: 'detector', label: ui.catDetector },
+  { id: 'level', label: ui.catLevel },
+  { id: 'ruler', label: ui.catRuler },
+  { id: 'watermark', label: ui.catWatermark },
+  { id: 'safety', label: ui.catSafety },
+];
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'StudFinder',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'iOS 17 or later',
+  url: pageUrl,
+  downloadUrl: appStoreHref,
+  offers: [
+    {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      name: 'Free download',
+    },
+    {
+      '@type': 'Offer',
+      price: '0.99',
+      priceCurrency: 'USD',
+      name: 'StudFinder Plus Monthly',
+      description: '7-day free trial, then monthly auto-renewing subscription. Ad-free with custom watermark styles.',
+    },
+  ],
+  description: ui.seoDescription,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: ui.faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.seoTitle}
+  description={ui.seoDescription}
+  subPath="/"
+  jsonLd={[softwareSchema, faqSchema]}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="hero-top">
+          <img
+            class="hero-icon"
+            src="/app-icon.png"
+            alt="StudFinder"
+            width="68"
+            height="68"
+            fetchpriority="high"
+          />
+          <span class="pill">
+            <span class="dot" aria-hidden="true"></span>
+            {ui.heroPill}
+          </span>
+        </div>
+
+        <h1>{ui.heroTitle}</h1>
+        <p class="appstore-name">StudFinder: Metal Detector, Level &amp; Ruler • iOS 17+</p>
+        <p class="lead">{ui.heroLead}</p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-apple" href={appStoreHref} data-appstore-link rel="noopener" target="_blank">
+            <svg width="22" height="26" viewBox="0 0 22 26" fill="currentColor" aria-hidden="true">
+              <path d="M18.1 13.8c0-2.9 2.4-4.3 2.5-4.4-1.4-2-3.5-2.3-4.2-2.3-1.8-.2-3.5 1.1-4.4 1.1-.9 0-2.3-1.1-3.8-1-1.9 0-3.7 1.1-4.7 2.9-2 3.5-.5 8.7 1.4 11.5 1 1.4 2.1 3 3.6 2.9 1.5-.1 2-.9 3.8-.9 1.7 0 2.2.9 3.8.9 1.6 0 2.5-1.4 3.5-2.8 1.1-1.6 1.5-3.2 1.6-3.3-.1-.1-3.1-1.2-3.1-4.6zM15.2 5.2c.8-1 1.3-2.3 1.2-3.7-1.2.1-2.6.8-3.4 1.8-.7.8-1.4 2.2-1.2 3.5 1.3.1 2.6-.7 3.4-1.6z" />
+            </svg>
+            <span>
+              <small>{ui.ctaAppStoreSmall}</small>
+              <strong>App Store</strong>
+            </span>
+          </a>
+          <a class="btn btn-ghost" href="#guides">{ui.ctaExploreGuides}</a>
+        </div>
+
+        <div class="hero-meta">
+          {ui.heroChips.map((chip) => <span class="chip">{chip}</span>)}
+        </div>
+      </div>
+
+      <div class="stage-card" aria-label={ui.demoAriaLabel}>
+        <div class="stage-top">
+          <span class="stage-badge" id="stageBadge">{ui.demoSteps[0].badge}</span>
+          <span id="stageSpec">Core Motion • ~50 Hz • ΔµT</span>
+        </div>
+
+        <div class="stage-viewport">
+          <div class="stage-frame">
+            <div class="id-preview" id="idPreview" style="background:#171b19">
+              <svg viewBox="0 0 100 120" fill="none" aria-hidden="true">
+                <circle cx="50" cy="56" r="34" stroke="#465149" stroke-width="2" />
+                <circle cx="50" cy="56" r="22" stroke="#668552" stroke-width="2" stroke-dasharray="4 3" />
+                <circle cx="50" cy="56" r="8" fill="#b9dd92" />
+                <line x1="50" y1="14" x2="50" y2="98" stroke="#56635b" stroke-width="1.5" />
+                <line x1="12" y1="56" x2="88" y2="56" stroke="#56635b" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="stage-step-title" id="stageTitle">{ui.demoSteps[0].title}</h2>
+              <p class="stage-step-desc" id="stageDesc">{ui.demoSteps[0].desc}</p>
+              <div class="stage-checks" id="stageChecks">
+                {ui.demoSteps[0].checks.map((c) => <span class="stage-check">{c}</span>)}
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-progress-track">
+            <div class="stage-progress-bar" id="stageProg"></div>
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <div class="stage-dots" id="demoDots" role="tablist">
+            {
+              ui.demoSteps.map((s, idx) => (
+                <button
+                  type="button"
+                  class={idx === 0 ? 'on' : ''}
+                  aria-label={s.title}
+                  data-step={idx}
+                />
+              ))
+            }
+          </div>
+          <button type="button" class="stage-toggle" id="ppBtn">
+            {ui.demoPause}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" style="padding-top:40px">
+    <div class="wrap">
+      <p class="eyebrow">{ui.howEyebrow}</p>
+      <h2 class="title">{ui.howTitle}</h2>
+      <p class="sub">{ui.howSub}</p>
+
+      <div class="how-grid">
+        {
+          ui.howSteps.map((step, i) => (
+            <div class="how-card">
+              <span class="step-num">{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card">
+          <span class="mode-tag">{ui.mode1Tag}</span>
+          <h3>{ui.mode1Title}</h3>
+          <p>{ui.mode1Desc}</p>
+        </div>
+        <div class="mode-card">
+          <span class="mode-tag">{ui.mode2Tag}</span>
+          <h3>{ui.mode2Title}</h3>
+          <p>{ui.mode2Desc}</p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <h3>{ui.honestyTitle}</h3>
+        <ul>
+          {ui.honestyItems.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="guides" style="padding-top:16px">
+    <div class="wrap">
+      <p class="eyebrow">{ui.guidesEyebrow}</p>
+      <h2 class="title">{ui.guidesTitle}</h2>
+      <p class="sub">{ui.guidesSub}</p>
+
+      <div class="filters" role="tablist" aria-label={ui.guidesEyebrow}>
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`filter${idx === 0 ? ' active' : ''}`}
+              data-filter={cat.id}
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+      <p class="guide-count" id="guideCount">
+        {ui.guideCountTemplate.replace('{shown}', String(guides.length)).replace('{total}', String(guides.length))}
+      </p>
+
+      <div class="guides-grid" id="guidesGrid">
+        {
+          guides.map((g) => (
+            <a
+              class="guide-card"
+              href={localePath(locale, `/guides/${g.slug}`)}
+              data-cat={g.category}
+            >
+              <span class={`guide-cover cat-${g.category}`}>
+                <span class="plat">{g.badge}</span>
+                <span class="big">{g.shortTitle}</span>
+              </span>
+              <span class="guide-body">
+                <span class="meta-row">
+                  <span>{g.readTime}</span>
+                  <span>{g.specPill}</span>
+                </span>
+                <p>{g.excerpt}</p>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:8px;padding-bottom:24px">
+    <div class="wrap">
+      <div class="callout-card">
+        <div>
+          <h2>{ui.calloutTitle}</h2>
+          <p>{ui.calloutDesc}</p>
+        </div>
+        <a class="btn btn-gold" href={appStoreHref} data-appstore-link rel="noopener" target="_blank">
+          {ui.ctaDownloadNow}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing" style="padding-top:24px">
+    <div class="wrap">
+      <p class="eyebrow">{ui.pricingEyebrow}</p>
+      <h2 class="title">{ui.pricingTitle}</h2>
+
+      <div class="pricing-grid">
+        <div class="panel">
+          <h3>{ui.numbersTitle}</h3>
+          <p>{ui.numbersDesc}</p>
+          <ul class="stat-list">
+            {
+              ui.numbersItems.map((item) => (
+                <li>
+                  <strong>{item.value}</strong>
+                  <span>{item.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>{ui.proTitle}</h3>
+          <p>{ui.proDesc}</p>
+          <div class="price-tiers">
+            <div class="tier featured">
+              <div>
+                <strong>{ui.planMonthlyName}</strong>
+                <div style="font-size:13px;color:var(--muted)">{ui.planMonthlySub}</div>
+              </div>
+              <span class="tier-price">$0.99/mo</span>
+            </div>
+            <div class="tier">
+              <div>
+                <strong>{ui.planLifetimeName}</strong>
+                <div style="font-size:13px;color:var(--muted)">{ui.planLifetimeSub}</div>
+              </div>
+              <span class="tier-price">One-Time</span>
+            </div>
+          </div>
+          <a class="btn btn-dark" href={appStoreHref} data-appstore-link rel="noopener" target="_blank">
+            {ui.footerDownload}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-heading" style="padding-top:16px">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="title" id="faq-heading">{ui.faqTitle}</h2>
+      <div class="faq-list">
+        {
+          ui.faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{
+      demoSteps: ui.demoSteps,
+      demoPause: ui.demoPause,
+      demoPlay: ui.demoPlay,
+      guideCountTemplate: ui.guideCountTemplate,
+    }}
+  >
+    (function () {
+      var bgColors = ['#171b19', '#1e2c24', '#222825', '#1b2420'];
+      var specs = [
+        'Core Motion • ~50 Hz • ΔµT',
+        'Gravity Vector • X/Y Dual Axis',
+        '0–100 cm • mm / 1/8 in • 0–180°',
+        'AVFoundation • Local Photos Only',
+      ];
+      var badgeEl = document.getElementById('stageBadge');
+      var specEl = document.getElementById('stageSpec');
+      var titleEl = document.getElementById('stageTitle');
+      var descEl = document.getElementById('stageDesc');
+      var checksEl = document.getElementById('stageChecks');
+      var previewEl = document.getElementById('idPreview');
+      var progEl = document.getElementById('stageProg');
+      var ppBtn = document.getElementById('ppBtn');
+      var dots = Array.from(document.querySelectorAll('#demoDots button'));
+
+      var STEP_DUR = 3600;
+      var total = demoSteps.length * STEP_DUR;
+      var playing = true;
+      var base = 0;
+      var segStart = performance.now();
+      var cur = -1;
+      var raf = null;
+
+      function renderStep(idx) {
+        var step = demoSteps[idx];
+        if (!step) return;
+        badgeEl.textContent = step.badge;
+        specEl.textContent = specs[idx] || specs[0];
+        titleEl.textContent = step.title;
+        descEl.textContent = step.desc;
+        previewEl.style.background = bgColors[idx] || '#171b19';
+        checksEl.innerHTML = '';
+        step.checks.forEach(function (c) {
+          var s = document.createElement('span');
+          s.className = 'stage-check';
+          s.textContent = c;
+          checksEl.appendChild(s);
+        });
+        dots.forEach(function (d, i) {
+          d.classList.toggle('on', i === idx);
+        });
+      }
+
+      function frame(now) {
+        var t = (base + (now - segStart)) % total;
+        var idx = Math.floor(t / STEP_DUR);
+        if (idx !== cur) {
+          cur = idx;
+          renderStep(idx);
+        }
+        progEl.style.width = ((t / total) * 100).toFixed(1) + '%';
+        if (playing) raf = requestAnimationFrame(frame);
+      }
+
+      function toggle() {
+        if (playing) {
+          base = (base + (performance.now() - segStart)) % total;
+          playing = false;
+          if (raf) cancelAnimationFrame(raf);
+          ppBtn.textContent = demoPlay;
+        } else {
+          playing = true;
+          segStart = performance.now();
+          ppBtn.textContent = demoPause;
+          raf = requestAnimationFrame(frame);
+        }
+      }
+
+      ppBtn.addEventListener('click', toggle);
+      dots.forEach(function (d) {
+        d.addEventListener('click', function () {
+          var i = Number(d.getAttribute('data-step') || '0');
+          base = i * STEP_DUR;
+          segStart = performance.now();
+          cur = i;
+          renderStep(i);
+          progEl.style.width = ((base / total) * 100).toFixed(1) + '%';
+        });
+      });
+
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        playing = false;
+        ppBtn.textContent = demoPlay;
+        renderStep(0);
+      } else {
+        raf = requestAnimationFrame(frame);
+      }
+
+      // Guide category filters
+      var filters = Array.from(document.querySelectorAll('.filter[data-filter]'));
+      var cards = Array.from(document.querySelectorAll('#guidesGrid .guide-card'));
+      var countEl = document.getElementById('guideCount');
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-filter');
+          filters.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          var shown = 0;
+          cards.forEach(function (card) {
+            var match = cat === 'all' || card.getAttribute('data-cat') === cat;
+            card.hidden = !match;
+            if (match) shown++;
+          });
+          if (countEl) {
+            countEl.textContent = guideCountTemplate
+              .replace('{shown}', String(shown))
+              .replace('{total}', String(cards.length));
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
