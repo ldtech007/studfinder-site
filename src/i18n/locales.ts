@@ -30,9 +30,9 @@ export const LOCALES: LocaleMeta[] = [
   { code: 'zh-cn', hreflang: 'zh-CN', ogLocale: 'zh_CN', label: '简体中文', shortCode: '简', prefix: '/zh-cn' },
 ];
 
-export const SITE_URL = 'https://studfinder.sq523939755.workers.dev';
-export const APP_STORE_URL = 'https://apps.apple.com/developer/id1791294981';
-export const APP_STORE_CN_URL = 'https://apps.apple.com/cn/developer/id1791294981';
+export const SITE_URL = 'https://studfinder.ldtiger.com';
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/stud-finder-metal-wall-scan/id6832561749';
+export const APP_STORE_CN_URL = 'https://apps.apple.com/cn/app/id6832561749';
 export const PRIVACY_URL = 'https://www.ldtiger.com/studfinder_privacy-policy.html';
 export const TERMS_URL = 'https://www.ldtiger.com/studfinder_terms-of-service.html';
 
