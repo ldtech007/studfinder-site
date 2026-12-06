@@ -225,5 +225,25 @@ const appStoreHref = getAppStoreUrl(locale);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
+<script is:inline>
+(function(){try{
+  if(localStorage.getItem('studfinder-lang'))return;
+  var nav=(navigator.language||(navigator.languages&&navigator.languages[0])||'').toLowerCase();
+  var lang='en';
+  if(nav.indexOf('hant')!==-1)lang='zh-tw';
+  else if(nav.indexOf('hans')!==-1)lang='zh-cn';
+  else if(nav==='zh-tw'||nav==='zh-hk'||nav==='zh-mo')lang='zh-tw';
+  else if(nav==='zh-cn'||nav==='zh-sg'||nav==='zh')lang='zh-cn';
+  else if(nav==='pt-br')lang='pt-br';
+  else{var p=nav.split('-')[0];
+    if(p==='ja')lang='ja';else if(p==='ko')lang='ko';else if(p==='es')lang='es';
+    else if(p==='de')lang='de';else if(p==='fr')lang='fr';else if(p==='pt')lang='pt-br';}
+  if(lang==='en')return;
+  var path=location.pathname;
+  if(path==='/'||path===''){location.replace('/'+lang+'/');return;}
+  var m=path.match(/^\/guides\/([^\/]+)\/?$/);
+  if(m){location.replace('/'+lang+'/guides/'+m[1]+'/');}
+}catch(e){}})();
+</script>
 </body>
 </html>
