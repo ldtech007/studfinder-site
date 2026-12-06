@@ -9,8 +9,8 @@
 - **Watermark Camera**: Native-resolution photo capture with timestamp, custom notes, and optional off-by-default location address watermark saved locally to the Photo Library.
 
 ## Key Links
-- Homepage (English): https://studfinder.sq523939755.workers.dev/
-- Homepage (简体中文): https://studfinder.sq523939755.workers.dev/zh-cn/
-- Sitemap: https://studfinder.sq523939755.workers.dev/sitemap-index.xml
+- Homepage (English): https://studfinder.ldtiger.com/
+- Homepage (简体中文): https://studfinder.ldtiger.com/zh-cn/
+- Sitemap: https://studfinder.ldtiger.com/sitemap-index.xml
 - Privacy Policy: https://www.ldtiger.com/studfinder_privacy-policy.html
 - Terms of Service: https://www.ldtiger.com/studfinder_terms-of-service.html
