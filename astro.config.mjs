@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://studfinder.sq523939755.workers.dev',
+  site: 'https://studfinder.ldtiger.com',
   trailingSlash: 'always',
   build: {
     format: 'directory',
