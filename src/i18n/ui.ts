@@ -71,9 +71,9 @@ export interface UiCopy {
 }
 
 const EN: UiCopy = {
-  seoTitle: 'StudFinder — Magnetic Metal Detector, Level, Ruler & Watermark Camera',
+  seoTitle: 'StudFinder — Metal Detector, Level & Watermark Camera',
   seoDescription:
-    '4-in-1 iPhone DIY & field toolbox: 50 Hz magnetometer metal detector, dual-axis bubble level, calibrated cm/in screen ruler & photo angle tool, and watermark camera — offline & zero account.',
+    '4-in-1 iPhone toolbox: 50 Hz magnetometer metal detector, dual-axis level, calibrated cm/in ruler & photo angles, watermark camera. Offline, no account.',
   navGuides: 'Guides',
   navHow: 'How it works',
   navPricing: 'Pricing',
@@ -445,9 +445,9 @@ const KO: UiCopy = {
 
 const ES: UiCopy = {
   ...EN,
-  seoTitle: 'StudFinder — Detector de Metales, Nivel, Regla y Cámara con Marca de Agua',
+  seoTitle: 'StudFinder — Detector de Metales, Nivel, Regla y Cámara',
   seoDescription:
-    'Caja de herramientas 4 en 1 para iPhone: detector magnético de 50 Hz, nivel de burbuja dual, regla calibrable y ángulos en fotos, y cámara con marca de agua. Sin conexión.',
+    'Caja 4 en 1 para iPhone: detector magnético de 50 Hz, nivel de burbuja dual, regla calibrable, ángulos en fotos y cámara con marca de agua. Sin conexión.',
   navGuides: 'Guías',
   navHow: 'Cómo funciona',
   navPricing: 'Precios',
@@ -475,9 +475,9 @@ const ES: UiCopy = {
 
 const DE: UiCopy = {
   ...EN,
-  seoTitle: 'StudFinder — Metalldetektor, Wasserwaage, Lineal & Wasserzeichen-Kamera',
+  seoTitle: 'StudFinder — Metalldetektor, Wasserwaage, Lineal, Kamera',
   seoDescription:
-    '4-in-1 iPhone-Werkzeugkasten: 50-Hz-Magnetometer-Metalldetektor, 2-Achs-Wasserwaage, kalibrierbares Lineal & Fotowinkel-Tool sowie Wasserzeichen-Kamera. Offline nutzbar.',
+    '4-in-1 Werkzeugkasten für iPhone: 50-Hz-Magnetometer, 2-Achs-Wasserwaage, kalibrierbares Lineal & Fotowinkel-Tool, Wasserzeichen-Kamera. Offline nutzbar.',
   navGuides: 'Ratgeber',
   navHow: 'Funktion',
   navPricing: 'Preise',
@@ -505,9 +505,9 @@ const DE: UiCopy = {
 
 const FR: UiCopy = {
   ...EN,
-  seoTitle: 'StudFinder — Détecteur de Métaux, Niveau, Règle & Caméra Filigrane',
+  seoTitle: 'StudFinder — Métaux, Niveau, Règle & Caméra Filigrane',
   seoDescription:
-    'Boîte à outils 4-en-1 sur iPhone : détecteur magnétique 50 Hz, niveau à bulle double axe, règle calibrable et angles sur photo, caméra avec filigrane. 100 % hors ligne.',
+    'Boîte à outils 4-en-1 sur iPhone : détecteur magnétique 50 Hz, niveau double axe, règle calibrable, angles sur photo et caméra avec filigrane. 100 % hors ligne.',
   navGuides: 'Guides',
   navHow: 'Fonctionnement',
   navPricing: 'Tarifs',
@@ -535,9 +535,9 @@ const FR: UiCopy = {
 
 const PT_BR: UiCopy = {
   ...EN,
-  seoTitle: 'StudFinder — Detector de Metais, Nível, Régua e Câmera com Marca d’Água',
+  seoTitle: 'StudFinder — Detector de Metais, Nível, Régua e Câmera',
   seoDescription:
-    'Kit de ferramentas 4 em 1 para iPhone: detector magnético de 50 Hz, nível de bolha duplo, régua calibrável e ângulos em fotos, e câmera com marca d’água offline.',
+    'Kit 4 em 1 para iPhone: detector magnético de 50 Hz, nível de bolha duplo, régua calibrável, ângulos em fotos e câmera com marca d’água. Offline.',
   navGuides: 'Guias',
   navHow: 'Como funciona',
   navPricing: 'Preços',
