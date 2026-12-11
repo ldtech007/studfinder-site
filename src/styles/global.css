@@ -1139,3 +1139,27 @@ footer {
 .foot a:hover {
   text-decoration: underline;
 }
+
+.more-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.more-apps-title {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.more-apps a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.more-apps a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
