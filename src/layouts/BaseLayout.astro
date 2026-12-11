@@ -26,6 +26,7 @@ const meta = getLocaleMeta(locale);
 const ui = getUiCopy(locale);
 const canonical = `${SITE_URL}${localePath(locale, subPath)}`;
 const homeHref = localePath(locale, '/');
+const prefix = meta.prefix;
 const appStoreHref = getAppStoreUrl(locale);
 ---
 
@@ -142,6 +143,16 @@ const appStoreHref = getAppStoreUrl(locale);
             {ui.footerDownload}
           </a>
         </span>
+      </div>
+      <div class="wrap more-apps">
+        <span class="more-apps-title">{ui.footerMoreApps}</span>
+        <a href={`https://sublive.ldtiger.com${prefix}/`} rel="noopener">{ui.footerAppSublive}</a>
+        <a href={`https://tmirror.ldtiger.com${prefix}/`} rel="noopener">{ui.footerAppTmirror}</a>
+        <a href={`https://snapid.ldtiger.com${prefix}/`} rel="noopener">{ui.footerAppSnapid}</a>
+        <a href={`https://shrinkkit.ldtiger.com${prefix}/`} rel="noopener">{ui.footerAppShrinkkit}</a>
+        <a href={`https://airplayx.ldtiger.com${prefix}/`} rel="noopener">{ui.footerAppBrowserCast}</a>
+        <a href={`https://finderx.ldtiger.com${prefix}/`} rel="noopener">{ui.footerAppFinderx}</a>
+        <a href="https://tools.ldtiger.com/" rel="noopener">{ui.footerAppTools}</a>
       </div>
     </footer>
 
