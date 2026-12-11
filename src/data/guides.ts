@@ -55,6 +55,7 @@ export const GUIDE_SLUGS = [
   'location-watermark-privacy',
   'iphone-magnetometer-vs-dedicated-stud-finder',
   'safe-drilling-checklist',
+  'find-studs-tv-mount-without-stud-finder',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -569,6 +570,61 @@ const EN_GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: 'find-studs-tv-mount-without-stud-finder',
+    category: 'detector',
+    badge: 'Detector • TV Mounting',
+    shortTitle: 'Find Studs for a TV Mount',
+    title: 'Find Studs for a TV Mount Without a Stud Finder',
+    excerpt:
+      'No stud finder at home? Use your iPhone magnetometer to trace drywall screw columns, confirm the stud spacing, and mark TV mount holes on solid framing.',
+    readTime: '4 min read',
+    specPill: 'Screw Columns • 16 in Spacing',
+    specs: [
+      { label: 'Goal', value: 'Two Confirmed Stud Lines' },
+      { label: 'Signal', value: 'Drywall Screw Columns' },
+      { label: 'Typical Spacing', value: '16 in (406 mm) or 24 in' },
+      { label: 'Confirm', value: 'Two Heights + Reverse Scan' },
+    ],
+    steps: [
+      {
+        title: 'Outline the mount area and note outlets first',
+        body: 'Tape the outline of the wall plate where the TV will hang and mark every outlet or switch on that wall. Wiring often runs vertically from outlets, so plan to keep mount bolts away from those vertical lines, and check the other side of the wall for plumbing fixtures.',
+      },
+      {
+        title: 'Baseline, then scan horizontally at two heights',
+        body: 'Remove any MagSafe case, hold the phone flat on a quiet spot for 1–2 seconds to set the baseline, then glide slowly across the taped area. Repeat the sweep about 30 cm higher or lower: real studs show magnetic peaks at the same horizontal positions on both passes.',
+      },
+      {
+        title: 'Trace each screw column and measure the spacing',
+        body: 'At each peak, scan vertically to confirm a column of drywall screws spaced roughly 20–40 cm apart, and mark the line with painter tape. Measure between two confirmed lines: many homes frame studs 16 in (406 mm) apart, some 24 in, so a matching measurement is strong evidence you found real framing.',
+      },
+      {
+        title: 'Mark bolt holes on the lines, level, then drill pilots',
+        body: 'Choose wall-plate holes that land on your confirmed stud lines, check the plate with the dual-axis level, and drill pilot holes exactly as the mount maker instructs. If the pilot bit does not bite into wood, stop and re-scan instead of forcing the bolt.',
+      },
+    ],
+    checklist: [
+      'Confirm at least two stud lines before choosing bolt holes',
+      'Keep bolts off the vertical lines above and below outlets',
+      'A magnetic peak marks a screw, not a guaranteed stud center',
+      'If the mount instructions require studs, do not substitute drywall anchors',
+    ],
+    faqs: [
+      {
+        q: 'Can an iPhone replace a stud finder for mounting a TV?',
+        a: 'It can help you find the screw columns that reveal stud positions, which is often enough to plan bolt holes. It does not detect wood, live wires, or pipes directly, so for a heavy TV or a wall you cannot verify, confirm with a dedicated scanner or a professional before drilling.',
+      },
+      {
+        q: 'What if I only find one stud behind the TV position?',
+        a: 'Shift the TV sideways so the plate spans two studs, or use a wider wall plate made for single-stud or off-center mounting. Hanging a large TV from one stud plus drywall anchors is only an option when the mount and anchor makers explicitly rate that setup for your TV weight.',
+      },
+      {
+        q: 'The signal is continuous instead of separate peaks. What does that mean?',
+        a: 'A continuous magnetic signal along a vertical line usually means a steel stud rather than screws in wood. Steel studs need fasteners and anchors rated for metal framing; standard wood lag bolts are not the right hardware.',
+      },
+    ],
+  },
 ];
 
 const ZH_CN_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -946,6 +1002,50 @@ const ZH_CN_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       {
         q: 'StudFinder 为什么要专门写这份免责说明？',
         a: '因为安全比营销重要。把手机磁力计能测什么、不能测什么讲透，才能避免代价高昂甚至危险的打孔失误。',
+      },
+    ],
+  },
+  'find-studs-tv-mount-without-stud-finder': {
+    badge: '金属探测 • 电视挂墙',
+    shortTitle: '挂电视前找墙内龙骨',
+    title: '没有墙体探测仪，怎么找龙骨挂电视',
+    excerpt: '家里没有墙体探测仪时，用 iPhone 磁力计追踪石膏板螺丝列、核对龙骨间距，再把电视支架的螺栓孔标在实心龙骨上。',
+    steps: [
+      {
+        title: '先框出支架位置，记下插座',
+        body: '用美纹纸贴出电视支架底板的轮廓，并标出这面墙上的插座和开关。电线常从插座竖直上下走，支架螺栓要避开这些竖线；同时看看墙另一面有没有水管洁具。',
+      },
+      {
+        title: '先归零，再在两个高度横扫',
+        body: '摘掉 MagSafe 手机壳，把手机平贴在墙面安静处停 1–2 秒完成基线归零，然后在贴好的区域内慢速横扫。再上下错开约 30 cm 扫第二遍：真龙骨在两遍里出现的磁峰横向位置应该一致。',
+      },
+      {
+        title: '追踪螺丝列，量龙骨间距',
+        body: '在每个磁峰处竖着扫，确认是一列间距约 20–40 cm 的石膏板螺丝，再用美纹纸标出这条线。量一下两条已确认线之间的距离：很多住宅龙骨间距是 16 英寸（406 mm），也有 24 英寸的，量距对得上就是找到真龙骨的有力证据。',
+      },
+      {
+        title: '螺栓孔落在龙骨线上，调平再打预孔',
+        body: '选底板上正好落在已确认龙骨线上的孔位，用双轴水平仪把底板调平，再按支架说明书打预孔。如果钻头没有咬进木头的感觉，停下来重新扫测，不要硬拧螺栓。',
+      },
+    ],
+    checklist: [
+      '选螺栓孔之前，至少确认两条龙骨线',
+      '螺栓避开插座正上、正下方的竖线',
+      '磁峰标出的是螺丝位置，不保证是龙骨正中心',
+      '说明书要求打进龙骨时，不要用石膏板膨胀塞替代',
+    ],
+    faqs: [
+      {
+        q: '挂电视能用 iPhone 代替墙体探测仪吗？',
+        a: '它能帮你找到暴露龙骨位置的螺丝列，多数情况下足够规划螺栓孔位。但它测不到木头本身，也测不到带电电线和水管；电视较重或墙体情况无法确认时，打孔前请再用专业探测仪确认，或请专业人员处理。',
+      },
+      {
+        q: '电视位置后面只找到一条龙骨怎么办？',
+        a: '把电视横向挪一挪，让底板跨住两条龙骨；或者换一块为单龙骨、偏心安装设计的加宽底板。单龙骨加石膏板锚栓只适用于支架和锚栓厂家明确标注能承重你的电视重量的情况。',
+      },
+      {
+        q: '信号是连续的一条，而不是一个个峰值，说明什么？',
+        a: '沿竖线连续不断的磁信号，通常是轻钢龙骨，而不是木龙骨上的螺丝。轻钢龙骨要用适用于金属龙骨的紧固件和锚栓，普通木用拉力螺栓不合适。',
       },
     ],
   },
@@ -1329,6 +1429,50 @@ const ZH_TW_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       },
     ],
   },
+  'find-studs-tv-mount-without-stud-finder': {
+    badge: '金屬探測 • 電視壁掛',
+    shortTitle: '掛電視前找牆內龍骨',
+    title: '沒有牆體探測儀，怎麼找龍骨掛電視',
+    excerpt: '家裡沒有牆體探測儀時，用 iPhone 磁力計追蹤石膏板螺絲列、核對龍骨間距，再把電視支架的螺栓孔標在實心龍骨上。',
+    steps: [
+      {
+        title: '先框出支架位置，記下插座',
+        body: '用紙膠帶貼出電視支架底板的輪廓，並標出這面牆上的插座和開關。電線常從插座垂直上下走，支架螺栓要避開這些垂直線；同時看看牆另一面有沒有水管衛浴設備。',
+      },
+      {
+        title: '先歸零，再在兩個高度橫掃',
+        body: '取下 MagSafe 手機殼，把手機平貼在牆面安靜處停 1–2 秒完成基準歸零，然後在貼好的區域內慢速橫掃。再上下錯開約 30 cm 掃第二遍：真龍骨在兩遍裡出現的磁峰橫向位置應該一致。',
+      },
+      {
+        title: '追蹤螺絲列，量龍骨間距',
+        body: '在每個磁峰處垂直掃，確認是一列間距約 20–40 cm 的石膏板螺絲，再用紙膠帶標出這條線。量一下兩條已確認線之間的距離：很多住宅龍骨間距是 16 英吋（406 mm），也有 24 英吋的，量距對得上就是找到真龍骨的有力證據。',
+      },
+      {
+        title: '螺栓孔落在龍骨線上，調平再鑽預孔',
+        body: '選底板上正好落在已確認龍骨線上的孔位，用雙軸水平儀把底板調平，再按支架說明書鑽預孔。如果鑽頭沒有咬進木頭的感覺，停下來重新掃測，不要硬鎖螺栓。',
+      },
+    ],
+    checklist: [
+      '選螺栓孔之前，至少確認兩條龍骨線',
+      '螺栓避開插座正上、正下方的垂直線',
+      '磁峰標出的是螺絲位置，不保證是龍骨正中心',
+      '說明書要求鎖進龍骨時，不要用石膏板膨脹塞替代',
+    ],
+    faqs: [
+      {
+        q: '掛電視能用 iPhone 代替牆體探測儀嗎？',
+        a: '它能幫你找到暴露龍骨位置的螺絲列，多數情況下足夠規劃螺栓孔位。但它測不到木頭本身，也測不到帶電電線和水管；電視較重或牆體情況無法確認時，鑽孔前請再用專業探測儀確認，或請專業人員處理。',
+      },
+      {
+        q: '電視位置後面只找到一條龍骨怎麼辦？',
+        a: '把電視橫向挪一挪，讓底板跨住兩條龍骨；或者換一塊為單龍骨、偏心安裝設計的加寬底板。單龍骨加石膏板錨栓只適用於支架和錨栓廠家明確標示能承重你的電視重量的情況。',
+      },
+      {
+        q: '訊號是連續的一條，而不是一個個峰值，代表什麼？',
+        a: '沿垂直線連續不斷的磁訊號，通常是輕鋼龍骨，而不是木龍骨上的螺絲。輕鋼龍骨要用適用於金屬龍骨的緊固件和錨栓，普通木用拉力螺栓不合適。',
+      },
+    ],
+  },
 };
 
 const JA_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -1706,6 +1850,50 @@ const JA_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       {
         q: 'なぜStudFinderにはこの注意書きがあるのですか？',
         a: '安全は宣伝より大切だからです。スマホの磁気センサーで分かること・分からないことを正直に伝えることで、高くつく、あるいは危険な穴あけミスを防げます。',
+      },
+    ],
+  },
+  'find-studs-tv-mount-without-stud-finder': {
+    badge: '金属探知 • テレビ壁掛け',
+    shortTitle: 'テレビ壁掛け前に下地を探す',
+    title: '下地センサーがなくてもテレビ壁掛けの下地を探す方法',
+    excerpt: '下地センサーが手元にないときは、iPhoneの磁気センサーで石膏ボードのネジ列をたどり、下地の間隔を確認して、テレビ金具のボルト穴を下地の上に合わせましょう。',
+    steps: [
+      {
+        title: 'まず金具の位置を囲み、コンセントを確認',
+        body: 'テレビ金具の壁側プレートの輪郭をマスキングテープで囲み、その壁のコンセントやスイッチの位置をメモします。配線はコンセントから上下方向に走ることが多いため、ボルトはその垂直ラインを避け、壁の反対側に給排水設備がないかも確認してください。',
+      },
+      {
+        title: '基準を取って、2つの高さで横にスキャン',
+        body: 'MagSafeケースを外し、静かな壁面にiPhoneを平らに当てて1〜2秒止め、ベースラインを取ります。囲んだ範囲をゆっくり横にスキャンし、約30cm上下にずらしてもう一度。本物の下地なら、磁気ピークの横位置が2回とも一致します。',
+      },
+      {
+        title: 'ネジ列をたどり、下地の間隔を測る',
+        body: '各ピークで縦にスキャンし、20〜40cm間隔の石膏ボードネジの列であることを確認して、テープでラインを引いてください。確認できた2本のラインの間隔を測ると、多くの住宅では16インチ（406mm）、場合によって24インチで、一致すれば本物の下地を見つけた強い証拠になります。',
+      },
+      {
+        title: 'ボルト穴を下地ラインに合わせ、水平を出して下穴',
+        body: '確認済みの下地ラインに重なるプレートの穴を選び、2軸水準器で水平を出し、金具メーカーの指示通りに下穴を開けます。ドリルが木に食い込む感触がなければ、無理にボルトを締めず、スキャンをやり直してください。',
+      },
+    ],
+    checklist: [
+      'ボルト穴を決める前に、下地ラインを2本以上確認する',
+      'コンセントの真上・真下の垂直ラインにボルトを打たない',
+      '磁気ピークはネジの位置で、下地の中心とは限らない',
+      '説明書が下地への固定を指定する場合は石膏ボードアンカーで代用しない',
+    ],
+    faqs: [
+      {
+        q: 'テレビ壁掛けでiPhoneは下地センサーの代わりになりますか？',
+        a: '下地の位置を示すネジ列を見つける手助けになり、ボルト穴の計画には十分なことが多いです。ただし木材そのものや通電中の配線、水道管は検知できません。重いテレビや確認できない壁では、穴あけ前に専用センサーか専門業者で確認してください。',
+      },
+      {
+        q: 'テレビの位置の後ろに下地が1本しか見つからない場合は？',
+        a: 'テレビを横にずらしてプレートが2本の下地にまたがるようにするか、シングル下地・オフセンター設置用の幅広プレートを使ってください。下地1本＋石膏ボードアンカーは、金具とアンカーのメーカーがテレビの重量に対応すると明記している場合だけの選択肢です。',
+      },
+      {
+        q: 'ピークが点ではなく連続した信号になるのはなぜですか？',
+        a: '垂直ラインに沿って連続する磁気信号は、木下地のネジではなく軽量鉄骨（LGS）であることが多いです。軽量鉄骨には金属下地用のファスナーとアンカーが必要で、木用のラグボルトは適しません。',
       },
     ],
   },
@@ -2089,6 +2277,50 @@ const KO_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       },
     ],
   },
+  'find-studs-tv-mount-without-stud-finder': {
+    badge: '금속 탐지 • TV 벽걸이',
+    shortTitle: 'TV 걸기 전 스터드 찾기',
+    title: '스터드 탐지기 없이 TV 벽걸이용 스터드 찾는 법',
+    excerpt: '스터드 탐지기가 없을 때는 iPhone 지자기 센서로 석고보드 나사 열을 추적하고 스터드 간격을 확인한 뒤, TV 거치대 볼트 구멍을 단단한 스터드 위에 표시하세요.',
+    steps: [
+      {
+        title: '먼저 거치대 위치를 표시하고 콘센트 확인',
+        body: 'TV 거치대 벽판의 윤곽을 마스킹테이프로 표시하고, 그 벽의 콘센트와 스위치 위치를 적어 두세요. 배선은 콘센트에서 수직으로 이어지는 경우가 많으므로 볼트는 그 수직선을 피하고, 벽 반대편에 배관 설비가 있는지도 확인하세요.',
+      },
+      {
+        title: '기준선을 잡고 두 높이에서 가로 스캔',
+        body: 'MagSafe 케이스를 벗기고, 조용한 벽면에 iPhone을 평평하게 대고 1~2초 멈춰 기준선을 잡으세요. 표시한 범위를 천천히 가로로 스캔한 뒤, 약 30cm 위나 아래에서 한 번 더 스캔하세요. 실제 스터드는 두 번 모두 같은 가로 위치에서 자기 피크가 나타납니다.',
+      },
+      {
+        title: '나사 열을 추적하고 스터드 간격 측정',
+        body: '각 피크에서 세로로 스캔해 20~40cm 간격의 석고보드 나사 열인지 확인하고, 테이프로 선을 표시하세요. 확인된 두 선 사이 거리를 재면 많은 주택은 16인치(406mm), 일부는 24인치 간격이라, 수치가 맞으면 실제 스터드를 찾았다는 강한 증거가 됩니다.',
+      },
+      {
+        title: '볼트 구멍을 스터드 선에 맞추고 수평 후 예비 구멍',
+        body: '확인된 스터드 선에 겹치는 벽판 구멍을 고르고, 듀얼 축 수평계로 수평을 맞춘 뒤 거치대 제조사의 지시대로 예비 구멍을 뚫으세요. 드릴이 목재에 파고드는 느낌이 없으면 볼트를 억지로 조이지 말고 다시 스캔하세요.',
+      },
+    ],
+    checklist: [
+      '볼트 구멍을 정하기 전에 스터드 선을 최소 두 개 확인하기',
+      '콘센트 바로 위·아래 수직선에는 볼트를 박지 않기',
+      '자기 피크는 나사 위치일 뿐, 스터드 정중앙을 보장하지 않음',
+      '설명서가 스터드 고정을 요구하면 석고보드 앵커로 대체하지 않기',
+    ],
+    faqs: [
+      {
+        q: 'TV 벽걸이에 iPhone이 스터드 탐지기를 대신할 수 있나요?',
+        a: '스터드 위치를 드러내는 나사 열을 찾는 데 도움이 되어 볼트 구멍 계획에는 충분한 경우가 많습니다. 다만 목재 자체나 전기가 흐르는 배선, 수도관은 감지하지 못합니다. 무거운 TV이거나 확인할 수 없는 벽이라면 구멍을 뚫기 전에 전용 탐지기나 전문가로 확인하세요.',
+      },
+      {
+        q: 'TV 위치 뒤에서 스터드가 하나만 발견되면 어떻게 하나요?',
+        a: 'TV를 옆으로 옮겨 벽판이 스터드 두 개에 걸치게 하거나, 단일 스터드·오프센터 설치용 넓은 벽판을 사용하세요. 스터드 하나와 석고보드 앵커 조합은 거치대와 앵커 제조사가 TV 무게를 지탱한다고 명시한 경우에만 선택할 수 있습니다.',
+      },
+      {
+        q: '피크가 점이 아니라 연속 신호로 나타나는 이유는 무엇인가요?',
+        a: '수직선을 따라 연속되는 자기 신호는 목재 스터드의 나사가 아니라 금속 스터드일 가능성이 큽니다. 금속 스터드에는 금속 골조용 패스너와 앵커가 필요하며, 목재용 래그 볼트는 적합하지 않습니다.',
+      },
+    ],
+  },
 };
 
 const ES_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -2466,6 +2698,51 @@ const ES_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       {
         q: '¿Por qué incluye StudFinder este aviso?',
         a: 'Porque la seguridad importa más que el marketing. Ser transparentes sobre lo que el magnetómetro de un móvil puede y no puede detectar ayuda a evitar errores de taladrado caros o peligrosos.',
+      },
+    ],
+  },
+  'find-studs-tv-mount-without-stud-finder': {
+    badge: 'Detector • Soporte de TV',
+    shortTitle: 'Montantes para colgar la TV',
+    title: 'Encuentra montantes para la TV sin detector de montantes',
+    excerpt:
+      '¿Sin detector de montantes en casa? Usa el magnetómetro del iPhone para seguir las columnas de tornillos del panel de yeso, confirmar la separación y marcar los agujeros del soporte sobre estructura firme.',
+    steps: [
+      {
+        title: 'Marca el soporte y localiza los enchufes',
+        body: 'Delimita con cinta de pintor el contorno de la placa de pared y anota cada enchufe o interruptor. El cableado suele subir y bajar en vertical desde los enchufes, así que aleja los pernos de esas líneas y revisa si al otro lado de la pared hay fontanería.',
+      },
+      {
+        title: 'Calibra y escanea en horizontal a dos alturas',
+        body: 'Quita la funda MagSafe, apoya el teléfono plano en una zona tranquila durante 1–2 segundos para fijar la base y deslízalo despacio por el área marcada. Repite unos 30 cm más arriba o más abajo: en un montante real, los picos magnéticos aparecen en las mismas posiciones horizontales en ambas pasadas.',
+      },
+      {
+        title: 'Sigue cada columna de tornillos y mide la separación',
+        body: 'En cada pico, escanea en vertical para confirmar una columna de tornillos separados unos 20–40 cm y marca la línea con cinta. Mide entre dos líneas confirmadas: muchas viviendas separan los montantes 16 in (406 mm) y algunas 24 in, así que una medida coincidente es una prueba sólida de que hallaste estructura real.',
+      },
+      {
+        title: 'Alinea los agujeros, nivela y taladra pilotos',
+        body: 'Elige los agujeros de la placa que caigan sobre tus líneas confirmadas, nivela la placa con el nivel de dos ejes y taladra los agujeros piloto como indica el fabricante del soporte. Si la broca no muerde madera, detente y vuelve a escanear en lugar de forzar el perno.',
+      },
+    ],
+    checklist: [
+      'Confirma al menos dos líneas de montante antes de elegir agujeros',
+      'Mantén los pernos fuera de las verticales de los enchufes',
+      'Un pico magnético marca un tornillo, no garantiza el centro del montante',
+      'Si el soporte exige montantes, no sustituyas con tacos para yeso',
+    ],
+    faqs: [
+      {
+        q: '¿Puede un iPhone sustituir a un detector de montantes para la TV?',
+        a: 'Puede ayudarte a encontrar las columnas de tornillos que revelan los montantes, lo que a menudo basta para planificar los pernos. No detecta directamente madera, cables con corriente ni tuberías, así que con una TV pesada o una pared dudosa, confirma con un detector dedicado o un profesional antes de taladrar.',
+      },
+      {
+        q: '¿Y si solo encuentro un montante tras la posición de la TV?',
+        a: 'Desplaza la TV de lado para que la placa abarque dos montantes, o usa una placa ancha pensada para un solo montante o montaje descentrado. Un montante más tacos de yeso solo es opción si los fabricantes del soporte y de los tacos garantizan ese montaje para el peso de tu TV.',
+      },
+      {
+        q: 'La señal es continua en vez de picos separados. ¿Qué significa?',
+        a: 'Una señal magnética continua a lo largo de una vertical suele indicar un montante de acero, no tornillos en madera. Los montantes metálicos necesitan fijaciones y tacos aptos para estructura metálica; los tirafondos para madera no son el herraje adecuado.',
       },
     ],
   },
@@ -2849,6 +3126,51 @@ const DE_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       },
     ],
   },
+  'find-studs-tv-mount-without-stud-finder': {
+    badge: 'Detektor • TV-Wandhalterung',
+    shortTitle: 'Ständer für die TV-Halterung finden',
+    title: 'Ständer für die TV-Halterung ohne Leitungssucher finden',
+    excerpt:
+      'Kein Leitungssucher zu Hause? Mit dem iPhone-Magnetometer verfolgen Sie die Schraubenreihen der Gipskartonwand, prüfen den Ständerabstand und markieren die Bohrlöcher der TV-Halterung auf tragfähigem Ständerwerk.',
+    steps: [
+      {
+        title: 'Halterungsfläche abkleben und Steckdosen notieren',
+        body: 'Kleben Sie den Umriss der Wandplatte mit Malerkrepp ab und notieren Sie jede Steckdose und jeden Schalter an dieser Wand. Leitungen verlaufen oft senkrecht von Steckdosen, halten Sie Schrauben also von diesen Linien fern und prüfen Sie die Wandrückseite auf Sanitärinstallationen.',
+      },
+      {
+        title: 'Baseline setzen und auf zwei Höhen waagerecht scannen',
+        body: 'MagSafe-Hülle abnehmen, das Telefon 1–2 Sekunden flach an einer ruhigen Stelle halten, um die Baseline zu setzen, dann langsam über die markierte Fläche gleiten. Etwa 30 cm höher oder tiefer wiederholen: Echte Ständer zeigen die Magnetspitzen bei beiden Durchgängen an denselben waagerechten Positionen.',
+      },
+      {
+        title: 'Jede Schraubenreihe verfolgen und Abstand messen',
+        body: 'Scannen Sie an jeder Spitze senkrecht, um eine Reihe von Gipskartonschrauben im Abstand von etwa 20–40 cm zu bestätigen, und markieren Sie die Linie mit Kreppband. Messen Sie zwischen zwei bestätigten Linien: Viele Häuser haben 16 in (406 mm) Ständerabstand, manche 24 in – ein passendes Maß ist ein starkes Zeichen für echtes Ständerwerk.',
+      },
+      {
+        title: 'Löcher auf die Linien legen, ausrichten, vorbohren',
+        body: 'Wählen Sie Plattenlöcher, die auf Ihren bestätigten Ständerlinien liegen, richten Sie die Platte mit der Zweiachs-Wasserwaage aus und bohren Sie die Pilotlöcher genau nach Herstellerangabe. Beißt der Bohrer nicht ins Holz, stoppen und erneut scannen statt die Schraube zu erzwingen.',
+      },
+    ],
+    checklist: [
+      'Mindestens zwei Ständerlinien bestätigen, bevor Löcher gewählt werden',
+      'Schrauben nicht auf die Senkrechten über und unter Steckdosen setzen',
+      'Eine Magnetspitze markiert eine Schraube, nicht garantiert die Ständermitte',
+      'Verlangt die Anleitung Ständer, keine Gipskartondübel als Ersatz nehmen',
+    ],
+    faqs: [
+      {
+        q: 'Kann ein iPhone einen Leitungssucher bei der TV-Montage ersetzen?',
+        a: 'Es hilft, die Schraubenreihen zu finden, die Ständerpositionen verraten – oft genug, um Bohrlöcher zu planen. Holz, stromführende Leitungen und Rohre erkennt es nicht direkt. Bei schwerem Fernseher oder unsicherer Wand vor dem Bohren mit einem dedizierten Suchgerät oder einem Profi bestätigen.',
+      },
+      {
+        q: 'Was, wenn hinter der TV-Position nur ein Ständer zu finden ist?',
+        a: 'Verschieben Sie den Fernseher seitlich, sodass die Platte zwei Ständer überspannt, oder nutzen Sie eine breite Platte für Einzelständer- bzw. außermittige Montage. Ein Ständer plus Gipskartonanker ist nur eine Option, wenn Halterungs- und Ankerhersteller diese Montage für Ihr TV-Gewicht ausdrücklich freigeben.',
+      },
+      {
+        q: 'Das Signal ist durchgehend statt einzelner Spitzen. Was heißt das?',
+        a: 'Ein durchgehendes Magnetsignal entlang einer Senkrechten bedeutet meist einen Stahlständer statt Schrauben in Holz. Stahlständer brauchen Befestiger und Anker für Metallständerwerk; Holzschrauben mit Sechskantkopf sind nicht die richtige Hardware.',
+      },
+    ],
+  },
 };
 
 const FR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -3229,6 +3551,51 @@ const FR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       },
     ],
   },
+  'find-studs-tv-mount-without-stud-finder': {
+    badge: 'Détecteur • Support TV',
+    shortTitle: 'Montants pour fixer la TV',
+    title: 'Trouver les montants pour la TV sans détecteur de montants',
+    excerpt:
+      'Pas de détecteur de montants à la maison ? Le magnétomètre de l’iPhone permet de suivre les colonnes de vis de la cloison, de confirmer l’entraxe et de marquer les trous du support TV sur une ossature solide.',
+    steps: [
+      {
+        title: 'Délimitez le support et repérez les prises',
+        body: 'Tracez au ruban de masquage le contour de la plaque murale et notez chaque prise ou interrupteur du mur. Le câblage monte et descend souvent à la verticale des prises : éloignez les boulons de ces lignes et vérifiez si l’autre côté du mur comporte de la plomberie.',
+      },
+      {
+        title: 'Calibrez, puis balayez à deux hauteurs',
+        body: 'Retirez la coque MagSafe, posez le téléphone à plat sur une zone calme pendant 1–2 secondes pour fixer la référence, puis glissez lentement sur la zone marquée. Recommencez environ 30 cm plus haut ou plus bas : sur un vrai montant, les pics magnétiques reviennent aux mêmes positions horizontales.',
+      },
+      {
+        title: 'Suivez chaque colonne de vis et mesurez l’entraxe',
+        body: 'À chaque pic, balayez à la verticale pour confirmer une colonne de vis espacées d’environ 20–40 cm, puis marquez la ligne au ruban. Mesurez entre deux lignes confirmées : beaucoup de maisons ont des montants à 16 in (406 mm), certaines à 24 in ; une mesure qui correspond est un indice fort d’une vraie ossature.',
+      },
+      {
+        title: 'Alignez les trous, mettez de niveau, percez les avant-trous',
+        body: 'Choisissez les trous de la plaque qui tombent sur vos lignes confirmées, mettez la plaque de niveau avec le niveau double axe et percez les avant-trous selon les instructions du fabricant du support. Si le foret ne mord pas le bois, arrêtez et rebalayez au lieu de forcer le boulon.',
+      },
+    ],
+    checklist: [
+      'Confirmer au moins deux lignes de montants avant de choisir les trous',
+      'Garder les boulons hors des verticales des prises',
+      'Un pic magnétique marque une vis, pas forcément le centre du montant',
+      'Si le support exige des montants, ne pas remplacer par des chevilles placo',
+    ],
+    faqs: [
+      {
+        q: 'Un iPhone peut-il remplacer un détecteur de montants pour la TV ?',
+        a: 'Il aide à trouver les colonnes de vis qui révèlent les montants, ce qui suffit souvent à planifier les boulons. Il ne détecte pas directement le bois, les câbles sous tension ni les tuyaux : avec une TV lourde ou un mur incertain, confirmez avec un détecteur dédié ou un professionnel avant de percer.',
+      },
+      {
+        q: 'Et si je ne trouve qu’un montant derrière l’emplacement TV ?',
+        a: 'Décalez la TV latéralement pour que la plaque enjambe deux montants, ou utilisez une plaque large prévue pour un seul montant ou un montage décentré. Un montant plus chevilles placo n’est envisageable que si les fabricants du support et des chevilles valident ce montage pour le poids de votre TV.',
+      },
+      {
+        q: 'Le signal est continu au lieu de pics séparés. Qu’est-ce que cela signifie ?',
+        a: 'Un signal magnétique continu le long d’une verticale indique le plus souvent un montant en acier plutôt que des vis dans du bois. Les montants métalliques exigent des fixations et chevilles prévues pour ossature métallique ; les tire-fonds pour bois ne conviennent pas.',
+      },
+    ],
+  },
 };
 
 const PT_BR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -3606,6 +3973,51 @@ const PT_BR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       {
         q: 'Por que o StudFinder inclui esse aviso?',
         a: 'Porque segurança importa mais que marketing. Ser transparente sobre o que o magnetômetro de um smartphone detecta — e o que não detecta — ajuda a evitar erros de furação caros ou perigosos.',
+      },
+    ],
+  },
+  'find-studs-tv-mount-without-stud-finder': {
+    badge: 'Detector • Suporte de TV',
+    shortTitle: 'Montantes para pendurar a TV',
+    title: 'Ache montantes para a TV sem detector de montantes',
+    excerpt:
+      'Sem detector de montantes em casa? Use o magnetômetro do iPhone para seguir as colunas de parafusos do drywall, confirmar o espaçamento e marcar os furos do suporte da TV sobre estrutura firme.',
+    steps: [
+      {
+        title: 'Marque o suporte e localize as tomadas',
+        body: 'Delimite com fita crepe o contorno da placa de parede e anote cada tomada ou interruptor. A fiação costuma subir e descer na vertical a partir das tomadas, então mantenha os parafusos longe dessas linhas e verifique se há encanamento do outro lado da parede.',
+      },
+      {
+        title: 'Calibre e varra na horizontal em duas alturas',
+        body: 'Retire a capa MagSafe, apoie o telefone plano em um ponto tranquilo por 1–2 segundos para fixar a linha de base e deslize devagar pela área marcada. Repita cerca de 30 cm acima ou abaixo: em um montante real, os picos magnéticos aparecem nas mesmas posições horizontais nas duas passagens.',
+      },
+      {
+        title: 'Siga cada coluna de parafusos e meça o espaçamento',
+        body: 'Em cada pico, varra na vertical para confirmar uma coluna de parafusos de drywall espaçados de 20–40 cm e marque a linha com fita. Meça entre duas linhas confirmadas: muitas casas têm montantes a 16 in (406 mm), algumas a 24 in, então uma medida coincidente é evidência forte de estrutura real.',
+      },
+      {
+        title: 'Alinhe os furos, nivele e faça furos-piloto',
+        body: 'Escolha os furos da placa que caem sobre as linhas confirmadas, nivele a placa com o nível de dois eixos e faça os furos-piloto exatamente como o fabricante do suporte indica. Se a broca não morder madeira, pare e varra de novo em vez de forçar o parafuso.',
+      },
+    ],
+    checklist: [
+      'Confirme pelo menos duas linhas de montante antes de escolher os furos',
+      'Mantenha os parafusos fora das verticais das tomadas',
+      'Um pico magnético marca um parafuso, não garante o centro do montante',
+      'Se o suporte exige montantes, não substitua por buchas de drywall',
+    ],
+    faqs: [
+      {
+        q: 'Um iPhone pode substituir um detector de montantes para a TV?',
+        a: 'Ele ajuda a encontrar as colunas de parafusos que revelam os montantes, o que muitas vezes basta para planejar os furos. Não detecta diretamente madeira, fios energizados nem canos, então com TV pesada ou parede incerta, confirme com um detector dedicado ou um profissional antes de furar.',
+      },
+      {
+        q: 'E se eu só encontrar um montante atrás da posição da TV?',
+        a: 'Desloque a TV para o lado para a placa abranger dois montantes, ou use uma placa larga feita para montante único ou montagem fora do centro. Um montante mais buchas de drywall só é opção se os fabricantes do suporte e das buchas aprovarem essa montagem para o peso da sua TV.',
+      },
+      {
+        q: 'O sinal é contínuo em vez de picos separados. O que isso significa?',
+        a: 'Um sinal magnético contínuo ao longo de uma vertical geralmente indica montante de aço, não parafusos em madeira. Montantes metálicos precisam de fixadores e buchas próprios para estrutura metálica; parafusos sextavados para madeira não são a ferragem certa.',
       },
     ],
   },
