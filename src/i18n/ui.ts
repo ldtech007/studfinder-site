@@ -68,6 +68,14 @@ export interface UiCopy {
   footerPrivacy: string;
   footerTerms: string;
   footerDownload: string;
+  footerMoreApps: string;
+  footerAppSublive: string;
+  footerAppTmirror: string;
+  footerAppSnapid: string;
+  footerAppShrinkkit: string;
+  footerAppBrowserCast: string;
+  footerAppFinderx: string;
+  footerAppTools: string;
 }
 
 const EN: UiCopy = {
@@ -208,6 +216,14 @@ const EN: UiCopy = {
   footerPrivacy: 'Privacy Policy',
   footerTerms: 'Terms of Service',
   footerDownload: 'Download on App Store',
+  footerMoreApps: 'More apps',
+  footerAppSublive: 'SubLive — live subtitles for any video',
+  footerAppTmirror: 'TMirror — mirror your iPhone to the Tesla screen',
+  footerAppSnapid: 'SnapID — passport & ID photos',
+  footerAppShrinkkit: 'ShrinkKit — compress videos on iPhone',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — mirror iPhone to any browser',
+  footerAppFinderx: 'FinderX — right-click new file on Mac Finder',
+  footerAppTools: 'Subtitle tools — convert & merge SRT/VTT/ASS subtitles',
 };
 
 const ZH_CN: UiCopy = {
@@ -347,6 +363,14 @@ const ZH_CN: UiCopy = {
   footerPrivacy: '隐私政策',
   footerTerms: '服务条款',
   footerDownload: '前往 App Store 下载',
+  footerMoreApps: '其他 App',
+  footerAppSublive: 'SubLive — 任何视频的实时字幕',
+  footerAppTmirror: 'TMirror — 把 iPhone 投到特斯拉屏幕',
+  footerAppSnapid: 'SnapID — 护照与证件照',
+  footerAppShrinkkit: 'ShrinkKit — 在 iPhone 上压缩视频',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — 把 iPhone 投到浏览器',
+  footerAppFinderx: 'FinderX — Mac Finder 右键新建文件',
+  footerAppTools: '字幕工具 — SRT/VTT/ASS 字幕转换与合并',
 };
 
 const ZH_TW: UiCopy = {
@@ -380,6 +404,14 @@ const ZH_TW: UiCopy = {
   footerPrivacy: '隱私權政策',
   footerTerms: '服務條款',
   footerDownload: '前往 App Store 下載',
+  footerMoreApps: '其他 App',
+  footerAppSublive: 'SubLive — 任何影片的即時字幕',
+  footerAppTmirror: 'TMirror — 把 iPhone 投到特斯拉螢幕',
+  footerAppSnapid: 'SnapID — 護照與證件照',
+  footerAppShrinkkit: 'ShrinkKit — 在 iPhone 上壓縮影片',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — 把 iPhone 投到瀏覽器',
+  footerAppFinderx: 'FinderX — Mac Finder 右鍵新增檔案',
+  footerAppTools: '字幕工具 — SRT/VTT/ASS 字幕轉換與合併',
 };
 
 const JA: UiCopy = {
@@ -411,6 +443,14 @@ const JA: UiCopy = {
   footerPrivacy: 'プライバシーポリシー',
   footerTerms: '利用規約',
   footerDownload: 'App Store でダウンロード',
+  footerMoreApps: 'その他のアプリ',
+  footerAppSublive: 'SubLive — あらゆる動画にリアルタイム字幕',
+  footerAppTmirror: 'TMirror — iPhoneをテスラの画面にミラーリング',
+  footerAppSnapid: 'SnapID — パスポート・証明写真',
+  footerAppShrinkkit: 'ShrinkKit — iPhoneで動画を圧縮',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — iPhoneをブラウザにミラーリング',
+  footerAppFinderx: 'FinderX — MacのFinderで右クリック新規ファイル',
+  footerAppTools: '字幕ツール — SRT/VTT/ASS字幕の変換・結合',
 };
 
 const KO: UiCopy = {
@@ -441,6 +481,14 @@ const KO: UiCopy = {
   footerPrivacy: '개인정보 처리방침',
   footerTerms: '이용약관',
   footerDownload: 'App Store에서 다운로드',
+  footerMoreApps: '다른 앱',
+  footerAppSublive: 'SubLive — 모든 동영상 실시간 자막',
+  footerAppTmirror: 'TMirror — iPhone을 테슬라 화면에 미러링',
+  footerAppSnapid: 'SnapID — 여권·증명사진',
+  footerAppShrinkkit: 'ShrinkKit — iPhone에서 동영상 압축',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — iPhone을 브라우저에 미러링',
+  footerAppFinderx: 'FinderX — Mac Finder 우클릭 새 파일',
+  footerAppTools: '자막 도구 — SRT/VTT/ASS 자막 변환·병합',
 };
 
 const ES: UiCopy = {
@@ -471,6 +519,14 @@ const ES: UiCopy = {
   footerPrivacy: 'Privacidad',
   footerTerms: 'Términos',
   footerDownload: 'Descargar en App Store',
+  footerMoreApps: 'Más apps',
+  footerAppSublive: 'SubLive — subtítulos en vivo para cualquier video',
+  footerAppTmirror: 'TMirror — refleja tu iPhone en la pantalla del Tesla',
+  footerAppSnapid: 'SnapID — fotos de pasaporte e identificación',
+  footerAppShrinkkit: 'ShrinkKit — comprime videos en el iPhone',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — refleja el iPhone en cualquier navegador',
+  footerAppFinderx: 'FinderX — archivo nuevo con clic derecho en Finder',
+  footerAppTools: 'Herramientas de subtítulos — convierte y une subtítulos SRT/VTT/ASS',
 };
 
 const DE: UiCopy = {
@@ -501,6 +557,14 @@ const DE: UiCopy = {
   footerPrivacy: 'Datenschutz',
   footerTerms: 'Nutzungsbedingungen',
   footerDownload: 'Im App Store laden',
+  footerMoreApps: 'Weitere Apps',
+  footerAppSublive: 'SubLive — Live-Untertitel für jedes Video',
+  footerAppTmirror: 'TMirror — iPhone auf den Tesla-Bildschirm spiegeln',
+  footerAppSnapid: 'SnapID — Pass- & Ausweisfotos',
+  footerAppShrinkkit: 'ShrinkKit — Videos auf dem iPhone komprimieren',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — iPhone in jeden Browser spiegeln',
+  footerAppFinderx: 'FinderX — neue Datei per Rechtsklick im Mac Finder',
+  footerAppTools: 'Untertitel-Tools — SRT/VTT/ASS-Untertitel konvertieren & zusammenführen',
 };
 
 const FR: UiCopy = {
@@ -531,6 +595,14 @@ const FR: UiCopy = {
   footerPrivacy: 'Confidentialité',
   footerTerms: 'Conditions',
   footerDownload: 'Télécharger sur l’App Store',
+  footerMoreApps: 'Autres apps',
+  footerAppSublive: 'SubLive — sous-titres en direct pour toute vidéo',
+  footerAppTmirror: 'TMirror — affichez votre iPhone sur l’écran Tesla',
+  footerAppSnapid: 'SnapID — photos de passeport et d’identité',
+  footerAppShrinkkit: 'ShrinkKit — compressez vos vidéos sur iPhone',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — affichez l’iPhone dans un navigateur',
+  footerAppFinderx: 'FinderX — nouveau fichier au clic droit dans le Finder',
+  footerAppTools: 'Outils de sous-titres — convertir et fusionner des sous-titres SRT/VTT/ASS',
 };
 
 const PT_BR: UiCopy = {
@@ -561,6 +633,14 @@ const PT_BR: UiCopy = {
   footerPrivacy: 'Privacidade',
   footerTerms: 'Termos de Uso',
   footerDownload: 'Baixar na App Store',
+  footerMoreApps: 'Outros apps',
+  footerAppSublive: 'SubLive — legendas ao vivo para qualquer vídeo',
+  footerAppTmirror: 'TMirror — espelhe o iPhone na tela do Tesla',
+  footerAppSnapid: 'SnapID — fotos de passaporte e documentos',
+  footerAppShrinkkit: 'ShrinkKit — comprima vídeos no iPhone',
+  footerAppBrowserCast: 'Screen Mirroring: Browser Cast — espelhe o iPhone em qualquer navegador',
+  footerAppFinderx: 'FinderX — novo arquivo com clique direito no Finder',
+  footerAppTools: 'Ferramentas de legendas — converta e una legendas SRT/VTT/ASS',
 };
 
 const UI_MAP: Record<LocaleCode, UiCopy> = {
