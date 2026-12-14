@@ -2704,9 +2704,9 @@ const ES_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
   'find-studs-tv-mount-without-stud-finder': {
     badge: 'Detector • Soporte de TV',
     shortTitle: 'Montantes para colgar la TV',
-    title: 'Encuentra montantes para la TV sin detector de montantes',
+    title: 'Montantes para TV sin detector de montantes',
     excerpt:
-      '¿Sin detector de montantes en casa? Usa el magnetómetro del iPhone para seguir las columnas de tornillos del panel de yeso, confirmar la separación y marcar los agujeros del soporte sobre estructura firme.',
+      '¿Sin detector en casa? Usa el magnetómetro del iPhone para seguir los tornillos, confirmar la separación y marcar los agujeros del soporte de TV.',
     steps: [
       {
         title: 'Marca el soporte y localiza los enchufes',
@@ -3129,9 +3129,9 @@ const DE_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
   'find-studs-tv-mount-without-stud-finder': {
     badge: 'Detektor • TV-Wandhalterung',
     shortTitle: 'Ständer für die TV-Halterung finden',
-    title: 'Ständer für die TV-Halterung ohne Leitungssucher finden',
+    title: 'Ständer für TV-Halterung ohne Sucher finden',
     excerpt:
-      'Kein Leitungssucher zu Hause? Mit dem iPhone-Magnetometer verfolgen Sie die Schraubenreihen der Gipskartonwand, prüfen den Ständerabstand und markieren die Bohrlöcher der TV-Halterung auf tragfähigem Ständerwerk.',
+      'Kein Leitungssucher da? Mit dem iPhone-Magnetometer Schraubenreihen verfolgen, Ständerabstand prüfen und TV-Halterungslöcher sicher markieren.',
     steps: [
       {
         title: 'Halterungsfläche abkleben und Steckdosen notieren',
@@ -3554,9 +3554,9 @@ const FR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
   'find-studs-tv-mount-without-stud-finder': {
     badge: 'Détecteur • Support TV',
     shortTitle: 'Montants pour fixer la TV',
-    title: 'Trouver les montants pour la TV sans détecteur de montants',
+    title: 'Montants TV sans détecteur de montants',
     excerpt:
-      'Pas de détecteur de montants à la maison ? Le magnétomètre de l’iPhone permet de suivre les colonnes de vis de la cloison, de confirmer l’entraxe et de marquer les trous du support TV sur une ossature solide.',
+      'Pas de détecteur à la maison ? Le magnétomètre de l’iPhone suit les vis, confirme l’entraxe et aide à marquer les trous du support TV.',
     steps: [
       {
         title: 'Délimitez le support et repérez les prises',
@@ -3979,9 +3979,9 @@ const PT_BR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
   'find-studs-tv-mount-without-stud-finder': {
     badge: 'Detector • Suporte de TV',
     shortTitle: 'Montantes para pendurar a TV',
-    title: 'Ache montantes para a TV sem detector de montantes',
+    title: 'Montantes p/ TV sem detector de montantes',
     excerpt:
-      'Sem detector de montantes em casa? Use o magnetômetro do iPhone para seguir as colunas de parafusos do drywall, confirmar o espaçamento e marcar os furos do suporte da TV sobre estrutura firme.',
+      'Sem detector em casa? Use o magnetômetro do iPhone para seguir os parafusos, confirmar o espaçamento e marcar os furos do suporte da TV.',
     steps: [
       {
         title: 'Marque o suporte e localize as tomadas',
