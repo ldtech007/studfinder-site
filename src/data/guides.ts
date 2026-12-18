@@ -56,6 +56,7 @@ export const GUIDE_SLUGS = [
   'iphone-magnetometer-vs-dedicated-stud-finder',
   'safe-drilling-checklist',
   'find-studs-tv-mount-without-stud-finder',
+  'rental-move-in-inspection-photos',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -625,6 +626,61 @@ const EN_GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: 'rental-move-in-inspection-photos',
+    category: 'watermark',
+    badge: 'Watermark \u2022 Rental Inspection',
+    shortTitle: 'Rental Move-In Inspection Photos',
+    title: 'Rental Move-In Inspection Photos: Timestamp Every Room',
+    excerpt:
+      'Photograph existing damage before furniture goes in. A timestamp and a room note on each photo make move-out deposit talks much easier.',
+    readTime: '3 min read',
+    specPill: 'Timestamp \u2022 Room Notes',
+    specs: [
+      { label: 'Tool', value: 'Watermark Camera' },
+      { label: 'Record', value: 'Timestamp + Custom Note' },
+      { label: 'Location', value: 'Optional, Off by Default' },
+      { label: 'Storage', value: 'Saved to Photo Library' },
+    ],
+    steps: [
+      {
+        title: 'Start with empty rooms, one wide shot per wall',
+        body: 'Before any furniture goes in, stand in each corner and photograph every wall, the floor, windows, and built-in appliances. Wide shots prove the overall condition; close-ups alone cannot show which room damage was in.',
+      },
+      {
+        title: 'Move in close on every mark you find',
+        body: 'Photograph cracks, stains, nail holes, chipped tiles, and scratched floors up close, and put the room and wall in the note, for example \u201cLiving room, window wall, crack by the frame\u201d. A note on the photo beats a filename you have to decode months later.',
+      },
+      {
+        title: 'Keep the timestamp on, decide on location yourself',
+        body: 'The timestamp watermark records when each photo was taken, right on the image. The location address watermark is optional and off by default: turn it on only if you are comfortable sharing the address on photos you may send to a landlord or agent.',
+      },
+      {
+        title: 'Send the set the same day and keep the originals',
+        body: 'Email or message the photos to the landlord or agent on move-in day, so a dated copy exists outside your phone. Keep the unedited originals in your Photo Library with a backup, and do not filter or crop the copies you rely on.',
+      },
+    ],
+    checklist: [
+      'Wide shot of every wall before furniture goes in',
+      'Close-up plus room note for each crack, stain, or hole',
+      'Timestamp on; location only if you want the address shown',
+      'Send the set to the landlord or agent the same day',
+    ],
+    faqs: [
+      {
+        q: 'Do timestamped photos guarantee my deposit back?',
+        a: 'No photo can guarantee that. Timestamped move-in photos simply make it far easier to show what damage already existed and when you recorded it; the lease and local rules still decide the deposit.',
+      },
+      {
+        q: 'Should I turn on the location watermark for a rental?',
+        a: 'It is optional and off by default. It can tie photos to the property address, but it also prints that address on every image you share, so many renters keep it off and rely on the timestamp plus room notes.',
+      },
+      {
+        q: 'What if I find damage a few days after moving in?',
+        a: 'Photograph it as soon as you notice it, with the timestamp on and a note saying where it is, then notify the landlord or agent in writing the same day so the record is close to move-in.',
+      },
+    ],
+  },
 ];
 
 const ZH_CN_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -1047,6 +1103,24 @@ const ZH_CN_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
         q: '信号是连续的一条，而不是一个个峰值，说明什么？',
         a: '沿竖线连续不断的磁信号，通常是轻钢龙骨，而不是木龙骨上的螺丝。轻钢龙骨要用适用于金属龙骨的紧固件和锚栓，普通木用拉力螺栓不合适。',
       },
+    ],
+  },
+  'rental-move-in-inspection-photos': {
+    badge: '水印相机 • 租房验房',
+    shortTitle: '租房入住验房拍照',
+    title: '租房入住验房拍照：每个房间都带时间戳留档',
+    excerpt: '家具搬进来之前，先把原有破损拍下来。每张照片带时间戳和房间备注，退租谈押金时好说话得多。',
+    steps: [
+      { title: '趁房间还空着，每面墙先拍一张全景', body: '家具进场前，站在每个角落把每面墙、地板、窗户和自带家电都拍一遍。全景能证明整体状况，只拍特写，几个月后根本分不清是哪间房的破损。' },
+      { title: '发现的每一处痕迹都凑近拍', body: '裂缝、污渍、钉孔、瓷砖缺口、地板划痕都拍特写，备注里写清房间和墙面，比如“客厅靠窗墙，窗框旁裂缝”。备注直接印在照片上，比事后猜文件名靠谱。' },
+      { title: '时间戳打开，定位自己决定', body: '时间戳水印会把拍摄时间直接记在图片上。位置地址水印是可选的、默认关闭：只有你不介意把地址发给房东或中介时才打开。' },
+      { title: '当天就发出去，原图自己留好', body: '入住当天就把照片用邮件或消息发给房东或中介，这样手机之外也有一份带日期的记录。未编辑的原图留在相册里并备份，不要给要留档的照片加滤镜或裁剪。' },
+    ],
+    checklist: ['家具进场前，每面墙都拍全景', '每处裂缝、污渍、钉孔都拍特写加房间备注', '时间戳打开；定位只在想显示地址时才开', '当天把整套照片发给房东或中介'],
+    faqs: [
+      { q: '带时间戳的照片能保证押金全退吗？', a: '任何照片都保证不了。入住时带时间戳的照片只是让你更容易证明哪些破损原本就有、是什么时候记录的；押金怎么退，还是看合同和当地规定。' },
+      { q: '租房验房要打开位置水印吗？', a: '可选，默认关闭。它能把照片和房源地址对应起来，但也会把地址印在你分享的每张图上，所以很多人不开，只靠时间戳加房间备注。' },
+      { q: '入住几天后才发现破损怎么办？', a: '一发现就拍，打开时间戳，备注写清位置，当天书面通知房东或中介，让记录时间尽量贴近入住日。' },
     ],
   },
 };
@@ -1473,6 +1547,24 @@ const ZH_TW_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       },
     ],
   },
+  'rental-move-in-inspection-photos': {
+    badge: '浮水印相機 • 租屋驗屋',
+    shortTitle: '租屋入住驗屋拍照',
+    title: '租屋入住驗屋拍照：每個房間都帶時間戳留檔',
+    excerpt: '家具搬進來之前，先把原有破損拍下來。每張照片帶時間戳和房間備註，退租談押金時好說話得多。',
+    steps: [
+      { title: '趁房間還空著，每面牆先拍一張全景', body: '家具進場前，站在每個角落把每面牆、地板、窗戶和附的家電都拍一遍。全景能證明整體狀況，只拍特寫，幾個月後根本分不清是哪間房的破損。' },
+      { title: '發現的每一處痕跡都湊近拍', body: '裂縫、污漬、釘孔、磁磚缺口、地板刮痕都拍特寫，備註裡寫清房間和牆面，例如「客廳靠窗牆，窗框旁裂縫」。備註直接印在照片上，比事後猜檔名靠譜。' },
+      { title: '時間戳打開，定位自己決定', body: '時間戳浮水印會把拍攝時間直接記在圖片上。位置地址浮水印是可選的、預設關閉：只有你不介意把地址傳給房東或仲介時才打開。' },
+      { title: '當天就傳出去，原圖自己留好', body: '入住當天就把照片用郵件或訊息傳給房東或仲介，這樣手機之外也有一份帶日期的紀錄。未編輯的原圖留在相簿裡並備份，不要給要留檔的照片加濾鏡或裁切。' },
+    ],
+    checklist: ['家具進場前，每面牆都拍全景', '每處裂縫、污漬、釘孔都拍特寫加房間備註', '時間戳打開；定位只在想顯示地址時才開', '當天把整套照片傳給房東或仲介'],
+    faqs: [
+      { q: '帶時間戳的照片能保證押金全退嗎？', a: '任何照片都保證不了。入住時帶時間戳的照片只是讓你更容易證明哪些破損原本就有、是什麼時候記錄的；押金怎麼退，還是看合約和當地規定。' },
+      { q: '租屋驗屋要打開位置浮水印嗎？', a: '可選，預設關閉。它能把照片和房源地址對應起來，但也會把地址印在你分享的每張圖上，所以很多人不開，只靠時間戳加房間備註。' },
+      { q: '入住幾天後才發現破損怎麼辦？', a: '一發現就拍，打開時間戳，備註寫清位置，當天書面通知房東或仲介，讓紀錄時間盡量貼近入住日。' },
+    ],
+  },
 };
 
 const JA_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -1897,6 +1989,24 @@ const JA_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       },
     ],
   },
+  'rental-move-in-inspection-photos': {
+    badge: '透かしカメラ • 入居チェック',
+    shortTitle: '賃貸の入居時チェック写真',
+    title: '賃貸の入居チェック写真：全室にタイムスタンプを',
+    excerpt: '家具を入れる前に、もともとの傷を撮っておく。各写真に日時と部屋のメモがあれば、退去時の敷金交渉がずっと楽になります。',
+    steps: [
+      { title: '空っぽのうちに、各壁を1枚ずつ全景で', body: '家具を入れる前に、部屋の隅から各壁・床・窓・備え付け家電を撮ります。全景が全体の状態を証明します。アップだけでは、数か月後にどの部屋の傷か分からなくなります。' },
+      { title: '見つけた跡はすべて寄って撮る', body: 'ひび、汚れ、釘穴、タイルの欠け、床の傷をアップで撮り、メモに部屋と壁を書きます。例：「リビング窓側の壁、窓枠横のひび」。写真上のメモは、後でファイル名を推測するより確実です。' },
+      { title: 'タイムスタンプはオン、位置情報は自分で判断', body: 'タイムスタンプ透かしは撮影日時を画像そのものに記録します。住所の位置透かしは任意で初期設定はオフです。大家や管理会社に住所入りの写真を送ってよい場合だけオンにしてください。' },
+      { title: '当日に送って、原本を手元に残す', body: '入居当日に写真一式を大家や管理会社へメール等で送れば、スマホの外にも日付入りの記録が残ります。未編集の原本は写真ライブラリにバックアップ付きで保管し、フィルターやトリミングはしないでください。' },
+    ],
+    checklist: ['家具を入れる前に各壁の全景を撮る', 'ひび・汚れ・釘穴ごとにアップ＋部屋メモ', 'タイムスタンプはオン、位置は住所を出したい時だけ', '当日に一式を大家・管理会社へ送る'],
+    faqs: [
+      { q: 'タイムスタンプ写真で敷金は必ず戻りますか？', a: 'どんな写真でも保証はできません。入居時のタイムスタンプ写真は、もともとあった傷と記録日時を示しやすくするだけです。敷金は契約と地域のルールで決まります。' },
+      { q: '賃貸チェックで位置透かしはオンにすべきですか？', a: '任意で、初期設定はオフです。物件住所と写真を結び付けられますが、共有する全画像に住所が印字されるため、多くの人はオフのまま日時と部屋メモで済ませます。' },
+      { q: '入居数日後に傷を見つけたら？', a: '気づいたらすぐ、タイムスタンプをオンにして場所をメモして撮り、その日のうちに大家や管理会社へ書面で知らせてください。記録が入居日に近いほど有効です。' },
+    ],
+  },
 };
 
 const KO_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -2319,6 +2429,24 @@ const KO_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
         q: '피크가 점이 아니라 연속 신호로 나타나는 이유는 무엇인가요?',
         a: '수직선을 따라 연속되는 자기 신호는 목재 스터드의 나사가 아니라 금속 스터드일 가능성이 큽니다. 금속 스터드에는 금속 골조용 패스너와 앵커가 필요하며, 목재용 래그 볼트는 적합하지 않습니다.',
       },
+    ],
+  },
+  'rental-move-in-inspection-photos': {
+    badge: '워터마크 카메라 • 입주 점검',
+    shortTitle: '임대 입주 점검 사진',
+    title: '임대 입주 점검 사진: 모든 방에 타임스탬프 남기기',
+    excerpt: '가구를 들이기 전에 기존 파손을 찍어 두세요. 사진마다 날짜와 방 메모가 있으면 퇴거 시 보증금 논의가 훨씬 쉬워집니다.',
+    steps: [
+      { title: '빈 방일 때 벽마다 전체 샷 한 장씩', body: '가구가 들어오기 전에 각 모서리에서 모든 벽, 바닥, 창문, 빌트인 가전을 찍으세요. 전체 샷이 전반적인 상태를 증명합니다. 클로즈업만으로는 몇 달 뒤 어느 방의 파손인지 알 수 없습니다.' },
+      { title: '발견한 흔적은 모두 가까이서 찍기', body: '균열, 얼룩, 못 구멍, 타일 깨짐, 바닥 긁힘을 클로즈업으로 찍고 메모에 방과 벽을 적으세요. 예: “거실 창가 벽, 창틀 옆 균열”. 사진 위 메모가 나중에 파일명을 추측하는 것보다 확실합니다.' },
+      { title: '타임스탬프는 켜고, 위치는 스스로 결정', body: '타임스탬프 워터마크는 촬영 시점을 이미지 자체에 기록합니다. 주소 위치 워터마크는 선택 사항이며 기본값은 꺼짐입니다. 집주인이나 중개인에게 주소가 찍힌 사진을 보내도 괜찮을 때만 켜세요.' },
+      { title: '당일에 보내고 원본은 보관하기', body: '입주 당일에 사진 세트를 집주인이나 중개인에게 이메일 등으로 보내면 휴대폰 밖에도 날짜가 있는 기록이 남습니다. 편집하지 않은 원본은 사진 보관함에 백업과 함께 두고, 필터나 자르기를 하지 마세요.' },
+    ],
+    checklist: ['가구 들이기 전에 모든 벽 전체 샷', '균열·얼룩·못 구멍마다 클로즈업 + 방 메모', '타임스탬프 켜기, 위치는 주소를 보여줄 때만', '당일에 세트를 집주인·중개인에게 전송'],
+    faqs: [
+      { q: '타임스탬프 사진이면 보증금을 꼭 돌려받나요?', a: '어떤 사진도 보장하지는 못합니다. 입주 시 타임스탬프 사진은 기존 파손과 기록 시점을 보여주기 쉽게 할 뿐이며, 보증금은 계약과 현지 규정이 결정합니다.' },
+      { q: '임대 점검 때 위치 워터마크를 켜야 하나요?', a: '선택 사항이며 기본값은 꺼짐입니다. 사진을 매물 주소와 연결할 수 있지만 공유하는 모든 이미지에 주소가 찍히므로, 많은 세입자는 끄고 타임스탬프와 방 메모만 씁니다.' },
+      { q: '입주 며칠 뒤 파손을 발견하면요?', a: '알아차리는 즉시 타임스탬프를 켜고 위치를 메모해 찍은 뒤, 그날 집주인이나 중개인에게 서면으로 알리세요. 기록이 입주일에 가까울수록 좋습니다.' },
     ],
   },
 };
@@ -2746,6 +2874,24 @@ const ES_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       },
     ],
   },
+  'rental-move-in-inspection-photos': {
+    badge: 'Cámara con marca • Inspección de alquiler',
+    shortTitle: 'Fotos de inspección al mudarte',
+    title: 'Fotos de inspección de alquiler: fecha y hora en cada cuarto',
+    excerpt: 'Fotografía los daños existentes antes de meter los muebles. La fecha y una nota por cuarto en cada foto facilitan mucho la charla sobre la fianza al salir.',
+    steps: [
+      { title: 'Empieza con los cuartos vacíos, una foto general por pared', body: 'Antes de meter muebles, fotografía desde cada esquina todas las paredes, el suelo, las ventanas y los electrodomésticos fijos. Las fotos generales prueban el estado global; solo con primeros planos no sabrás de qué cuarto era cada daño meses después.' },
+      { title: 'Acércate a cada marca que encuentres', body: 'Fotografía de cerca grietas, manchas, agujeros de clavos, azulejos rotos y suelos rayados, y anota el cuarto y la pared, por ejemplo «Sala, pared de la ventana, grieta junto al marco». Una nota en la foto vale más que adivinar el nombre del archivo meses después.' },
+      { title: 'Fecha y hora activadas; la ubicación, tú decides', body: 'La marca de fecha y hora registra cuándo se tomó cada foto, sobre la propia imagen. La marca con la dirección es opcional y viene desactivada: actívala solo si te conviene compartir la dirección en fotos que puedas enviar al propietario o la agencia.' },
+      { title: 'Envía el set el mismo día y guarda los originales', body: 'Envía las fotos por correo o mensaje al propietario o la agencia el día de la mudanza, para que exista una copia fechada fuera de tu teléfono. Guarda los originales sin editar en tu fototeca con copia de seguridad, sin filtros ni recortes.' },
+    ],
+    checklist: ['Foto general de cada pared antes de los muebles', 'Primer plano y nota de cuarto por cada grieta, mancha o agujero', 'Fecha y hora activadas; ubicación solo si quieres mostrar la dirección', 'Envía el set al propietario o la agencia el mismo día'],
+    faqs: [
+      { q: '¿Las fotos con fecha garantizan recuperar la fianza?', a: 'Ninguna foto lo garantiza. Las fotos fechadas de la entrada solo hacen mucho más fácil mostrar qué daños ya existían y cuándo los registraste; el contrato y las normas locales deciden la fianza.' },
+      { q: '¿Debo activar la marca de ubicación en un alquiler?', a: 'Es opcional y viene desactivada. Puede vincular las fotos a la dirección, pero también imprime esa dirección en cada imagen que compartas, así que muchos inquilinos la dejan apagada y usan la fecha con notas por cuarto.' },
+      { q: '¿Y si encuentro un daño días después de mudarme?', a: 'Fotografíalo en cuanto lo notes, con la fecha activada y una nota de dónde está, y avisa por escrito al propietario o la agencia ese mismo día para que el registro quede cerca de la mudanza.' },
+    ],
+  },
 };
 
 const DE_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -3169,6 +3315,24 @@ const DE_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
         q: 'Das Signal ist durchgehend statt einzelner Spitzen. Was heißt das?',
         a: 'Ein durchgehendes Magnetsignal entlang einer Senkrechten bedeutet meist einen Stahlständer statt Schrauben in Holz. Stahlständer brauchen Befestiger und Anker für Metallständerwerk; Holzschrauben mit Sechskantkopf sind nicht die richtige Hardware.',
       },
+    ],
+  },
+  'rental-move-in-inspection-photos': {
+    badge: 'Wasserzeichen-Kamera • Wohnungsübergabe',
+    shortTitle: 'Fotos zur Wohnungsübergabe',
+    title: 'Fotos zur Wohnungsübergabe: Zeitstempel in jedem Raum',
+    excerpt: 'Fotografiere vorhandene Schäden, bevor Möbel hineinkommen. Zeitstempel und Raumnotiz auf jedem Foto machen die Kautionsfrage beim Auszug viel einfacher.',
+    steps: [
+      { title: 'Mit leeren Räumen beginnen, eine Übersicht pro Wand', body: 'Bevor Möbel hineinkommen, fotografiere aus jeder Ecke alle Wände, den Boden, Fenster und eingebaute Geräte. Übersichten belegen den Gesamtzustand; nur Nahaufnahmen zeigen Monate später nicht mehr, welcher Raum gemeint war.' },
+      { title: 'Jede gefundene Spur aus der Nähe aufnehmen', body: 'Fotografiere Risse, Flecken, Nagellöcher, angeschlagene Fliesen und Kratzer im Boden aus der Nähe und notiere Raum und Wand, zum Beispiel „Wohnzimmer, Fensterwand, Riss am Rahmen“. Eine Notiz auf dem Foto schlägt Rätselraten über Dateinamen.' },
+      { title: 'Zeitstempel an, Standort entscheidest du', body: 'Das Zeitstempel-Wasserzeichen hält direkt auf dem Bild fest, wann es aufgenommen wurde. Das Adress-Wasserzeichen ist optional und standardmäßig aus: Schalte es nur ein, wenn die Adresse auf Fotos für Vermieter oder Makler stehen darf.' },
+      { title: 'Am selben Tag senden, Originale behalten', body: 'Sende die Fotos am Einzugstag per E-Mail oder Nachricht an Vermieter oder Makler, damit eine datierte Kopie außerhalb deines Handys existiert. Behalte die unbearbeiteten Originale mit Backup in deiner Fotomediathek, ohne Filter oder Zuschnitt.' },
+    ],
+    checklist: ['Übersicht jeder Wand vor den Möbeln', 'Nahaufnahme plus Raumnotiz für jeden Riss, Fleck oder jedes Loch', 'Zeitstempel an; Standort nur, wenn die Adresse sichtbar sein soll', 'Set am selben Tag an Vermieter oder Makler senden'],
+    faqs: [
+      { q: 'Garantieren Zeitstempel-Fotos die Kaution zurück?', a: 'Kein Foto garantiert das. Zeitgestempelte Einzugsfotos machen es nur deutlich leichter zu zeigen, welche Schäden schon da waren und wann du sie festgehalten hast; über die Kaution entscheiden Mietvertrag und örtliche Regeln.' },
+      { q: 'Soll ich das Standort-Wasserzeichen für die Mietwohnung einschalten?', a: 'Es ist optional und standardmäßig aus. Es kann Fotos mit der Adresse verknüpfen, druckt diese Adresse aber auch auf jedes geteilte Bild, deshalb lassen viele Mieter es aus und nutzen Zeitstempel plus Raumnotizen.' },
+      { q: 'Was, wenn ich Schäden erst Tage nach dem Einzug finde?', a: 'Fotografiere sie, sobald du sie bemerkst, mit Zeitstempel und Ortsnotiz, und melde sie Vermieter oder Makler noch am selben Tag schriftlich, damit der Nachweis nah am Einzug liegt.' },
     ],
   },
 };
@@ -3596,6 +3760,24 @@ const FR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       },
     ],
   },
+  'rental-move-in-inspection-photos': {
+    badge: 'Appareil filigrane • État des lieux',
+    shortTitle: 'Photos d’état des lieux d’entrée',
+    title: 'Photos d’état des lieux : un horodatage dans chaque pièce',
+    excerpt: 'Photographiez les dégâts existants avant d’installer les meubles. Date et note de pièce sur chaque photo rendent la discussion sur la caution bien plus simple au départ.',
+    steps: [
+      { title: 'Commencez pièces vides, une vue large par mur', body: 'Avant tout meuble, photographiez depuis chaque coin tous les murs, le sol, les fenêtres et l’électroménager intégré. Les vues larges prouvent l’état général ; les gros plans seuls ne diront plus, des mois plus tard, de quelle pièce il s’agissait.' },
+      { title: 'Approchez-vous de chaque trace trouvée', body: 'Photographiez de près fissures, taches, trous de clous, carreaux ébréchés et sols rayés, en notant pièce et mur, par exemple « Salon, mur de la fenêtre, fissure près du cadre ». Une note sur la photo vaut mieux que deviner un nom de fichier des mois plus tard.' },
+      { title: 'Horodatage activé, localisation à vous de décider', body: 'Le filigrane d’horodatage inscrit le moment de la prise directement sur l’image. Le filigrane d’adresse est facultatif et désactivé par défaut : ne l’activez que si partager l’adresse sur des photos pour le propriétaire ou l’agence vous convient.' },
+      { title: 'Envoyez l’ensemble le jour même, gardez les originaux', body: 'Envoyez les photos par e-mail ou message au propriétaire ou à l’agence le jour de l’emménagement, pour qu’une copie datée existe hors de votre téléphone. Gardez les originaux non modifiés dans votre photothèque avec une sauvegarde, sans filtre ni recadrage.' },
+    ],
+    checklist: ['Vue large de chaque mur avant les meubles', 'Gros plan et note de pièce pour chaque fissure, tache ou trou', 'Horodatage activé ; localisation seulement si l’adresse doit apparaître', 'Envoyer l’ensemble au propriétaire ou à l’agence le jour même'],
+    faqs: [
+      { q: 'Les photos horodatées garantissent-elles la caution ?', a: 'Aucune photo ne le garantit. Les photos d’entrée horodatées rendent seulement bien plus facile de montrer quels dégâts existaient déjà et quand vous les avez notés ; le bail et les règles locales décident de la caution.' },
+      { q: 'Faut-il activer le filigrane de localisation pour une location ?', a: 'Il est facultatif et désactivé par défaut. Il peut lier les photos à l’adresse, mais il imprime aussi cette adresse sur chaque image partagée, donc beaucoup de locataires le laissent éteint et s’en tiennent à l’horodatage et aux notes de pièce.' },
+      { q: 'Et si je trouve un dégât quelques jours après l’emménagement ?', a: 'Photographiez-le dès que vous le remarquez, horodatage activé et note de l’endroit, puis prévenez le propriétaire ou l’agence par écrit le jour même pour que la trace reste proche de l’emménagement.' },
+    ],
+  },
 };
 
 const PT_BR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -4019,6 +4201,24 @@ const PT_BR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
         q: 'O sinal é contínuo em vez de picos separados. O que isso significa?',
         a: 'Um sinal magnético contínuo ao longo de uma vertical geralmente indica montante de aço, não parafusos em madeira. Montantes metálicos precisam de fixadores e buchas próprios para estrutura metálica; parafusos sextavados para madeira não são a ferragem certa.',
       },
+    ],
+  },
+  'rental-move-in-inspection-photos': {
+    badge: 'Câmera com marca • Vistoria de aluguel',
+    shortTitle: 'Fotos da vistoria de entrada',
+    title: 'Fotos da vistoria de entrada: data e hora em cada cômodo',
+    excerpt: 'Fotografe os danos existentes antes de entrar com os móveis. Data e anotação do cômodo em cada foto facilitam muito a conversa sobre a caução na saída.',
+    steps: [
+      { title: 'Comece com os cômodos vazios, uma foto geral por parede', body: 'Antes de qualquer móvel, fotografe de cada canto todas as paredes, o piso, as janelas e os eletrodomésticos fixos. Fotos gerais provam o estado geral; só closes não mostram, meses depois, de qual cômodo era cada dano.' },
+      { title: 'Chegue perto de cada marca encontrada', body: 'Fotografe de perto rachaduras, manchas, furos de prego, azulejos lascados e pisos riscados, anotando cômodo e parede, por exemplo «Sala, parede da janela, rachadura junto ao batente». Uma anotação na foto vale mais que adivinhar o nome do arquivo meses depois.' },
+      { title: 'Data e hora ligadas; localização, você decide', body: 'A marca de data e hora registra quando cada foto foi tirada, na própria imagem. A marca com endereço é opcional e vem desligada: ligue só se estiver tudo bem compartilhar o endereço em fotos que você possa enviar ao locador ou à imobiliária.' },
+      { title: 'Envie o conjunto no mesmo dia e guarde os originais', body: 'Envie as fotos por e-mail ou mensagem ao locador ou à imobiliária no dia da mudança, para existir uma cópia datada fora do seu telefone. Guarde os originais sem edição na fototeca com backup, sem filtro nem corte.' },
+    ],
+    checklist: ['Foto geral de cada parede antes dos móveis', 'Close e anotação do cômodo para cada rachadura, mancha ou furo', 'Data e hora ligadas; localização só se quiser mostrar o endereço', 'Envie o conjunto ao locador ou à imobiliária no mesmo dia'],
+    faqs: [
+      { q: 'Fotos com data garantem a caução de volta?', a: 'Nenhuma foto garante isso. Fotos datadas da entrada só tornam bem mais fácil mostrar quais danos já existiam e quando você os registrou; o contrato e as regras locais decidem a caução.' },
+      { q: 'Devo ligar a marca de localização no aluguel?', a: 'É opcional e vem desligada. Ela pode ligar as fotos ao endereço, mas também imprime esse endereço em cada imagem compartilhada, então muitos inquilinos deixam desligada e usam data e hora com anotações por cômodo.' },
+      { q: 'E se eu encontrar um dano dias depois da mudança?', a: 'Fotografe assim que notar, com data e hora ligadas e anotação do local, e avise o locador ou a imobiliária por escrito no mesmo dia, para o registro ficar perto da mudança.' },
     ],
   },
 };
