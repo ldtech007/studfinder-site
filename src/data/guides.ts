@@ -631,7 +631,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'watermark',
     badge: 'Watermark \u2022 Rental Inspection',
     shortTitle: 'Rental Move-In Inspection Photos',
-    title: 'Rental Move-In Inspection Photos: Timestamp Every Room',
+    title: "Rental Move-In Photos: Timestamp Every Room",
     excerpt:
       'Photograph existing damage before furniture goes in. A timestamp and a room note on each photo make move-out deposit talks much easier.',
     readTime: '3 min read',
@@ -2877,7 +2877,7 @@ const ES_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
   'rental-move-in-inspection-photos': {
     badge: 'Cámara con marca • Inspección de alquiler',
     shortTitle: 'Fotos de inspección al mudarte',
-    title: 'Fotos de inspección de alquiler: fecha y hora en cada cuarto',
+    title: "Fotos de alquiler: fecha y hora por cuarto",
     excerpt: 'Fotografía los daños existentes antes de meter los muebles. La fecha y una nota por cuarto en cada foto facilitan mucho la charla sobre la fianza al salir.',
     steps: [
       { title: 'Empieza con los cuartos vacíos, una foto general por pared', body: 'Antes de meter muebles, fotografía desde cada esquina todas las paredes, el suelo, las ventanas y los electrodomésticos fijos. Las fotos generales prueban el estado global; solo con primeros planos no sabrás de qué cuarto era cada daño meses después.' },
@@ -3320,7 +3320,7 @@ const DE_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
   'rental-move-in-inspection-photos': {
     badge: 'Wasserzeichen-Kamera • Wohnungsübergabe',
     shortTitle: 'Fotos zur Wohnungsübergabe',
-    title: 'Fotos zur Wohnungsübergabe: Zeitstempel in jedem Raum',
+    title: "Fotos zur Wohnungsübergabe mit Zeitstempel",
     excerpt: 'Fotografiere vorhandene Schäden, bevor Möbel hineinkommen. Zeitstempel und Raumnotiz auf jedem Foto machen die Kautionsfrage beim Auszug viel einfacher.',
     steps: [
       { title: 'Mit leeren Räumen beginnen, eine Übersicht pro Wand', body: 'Bevor Möbel hineinkommen, fotografiere aus jeder Ecke alle Wände, den Boden, Fenster und eingebaute Geräte. Übersichten belegen den Gesamtzustand; nur Nahaufnahmen zeigen Monate später nicht mehr, welcher Raum gemeint war.' },
@@ -3763,8 +3763,8 @@ const FR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
   'rental-move-in-inspection-photos': {
     badge: 'Appareil filigrane • État des lieux',
     shortTitle: 'Photos d’état des lieux d’entrée',
-    title: 'Photos d’état des lieux : un horodatage dans chaque pièce',
-    excerpt: 'Photographiez les dégâts existants avant d’installer les meubles. Date et note de pièce sur chaque photo rendent la discussion sur la caution bien plus simple au départ.',
+    title: "État des lieux : horodatage dans chaque pièce",
+    excerpt: "Photographiez les dégâts existants avant les meubles. Date et note de pièce sur chaque photo simplifient la discussion sur la caution au départ.",
     steps: [
       { title: 'Commencez pièces vides, une vue large par mur', body: 'Avant tout meuble, photographiez depuis chaque coin tous les murs, le sol, les fenêtres et l’électroménager intégré. Les vues larges prouvent l’état général ; les gros plans seuls ne diront plus, des mois plus tard, de quelle pièce il s’agissait.' },
       { title: 'Approchez-vous de chaque trace trouvée', body: 'Photographiez de près fissures, taches, trous de clous, carreaux ébréchés et sols rayés, en notant pièce et mur, par exemple « Salon, mur de la fenêtre, fissure près du cadre ». Une note sur la photo vaut mieux que deviner un nom de fichier des mois plus tard.' },
@@ -4206,7 +4206,7 @@ const PT_BR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
   'rental-move-in-inspection-photos': {
     badge: 'Câmera com marca • Vistoria de aluguel',
     shortTitle: 'Fotos da vistoria de entrada',
-    title: 'Fotos da vistoria de entrada: data e hora em cada cômodo',
+    title: "Fotos da vistoria: data e hora em cada cômodo",
     excerpt: 'Fotografe os danos existentes antes de entrar com os móveis. Data e anotação do cômodo em cada foto facilitam muito a conversa sobre a caução na saída.',
     steps: [
       { title: 'Comece com os cômodos vazios, uma foto geral por parede', body: 'Antes de qualquer móvel, fotografe de cada canto todas as paredes, o piso, as janelas e os eletrodomésticos fixos. Fotos gerais provam o estado geral; só closes não mostram, meses depois, de qual cômodo era cada dano.' },
