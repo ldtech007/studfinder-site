@@ -57,6 +57,7 @@ export const GUIDE_SLUGS = [
   'safe-drilling-checklist',
   'find-studs-tv-mount-without-stud-finder',
   'rental-move-in-inspection-photos',
+  'find-hidden-nails-reclaimed-wood',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -681,6 +682,61 @@ const EN_GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: 'find-hidden-nails-reclaimed-wood',
+    category: 'detector',
+    badge: 'Detector • Reclaimed Wood',
+    shortTitle: 'Find Hidden Nails in Old Wood',
+    title: 'Find Hidden Nails in Reclaimed Wood With iPhone',
+    excerpt:
+      'Scan pallet and barn wood with your iPhone magnetometer before sanding or sawing, mark each nail, and know which metals it cannot see.',
+    readTime: '3 min read',
+    specPill: 'Nails • Screws • Both Sides',
+    specs: [
+      { label: 'Sensor', value: '3-Axis Magnetometer' },
+      { label: 'Detects', value: 'Iron & Steel Fasteners' },
+      { label: 'Misses', value: 'Aluminum, Copper, Brass' },
+      { label: 'Best Practice', value: 'Grid Scan, Both Sides' },
+    ],
+    steps: [
+      {
+        title: 'Clean the board and look before you scan',
+        body: 'Brush off dirt and check both faces and the edges for nail heads, rust stains, and filled holes. Eyes catch what sits on the surface; the magnetometer is for what is buried, broken off, or hidden under paint.',
+      },
+      {
+        title: 'Remove magnetic cases and set a baseline off the wood',
+        body: 'Take off any MagSafe case or magnetic mount, then hold the phone flat in the air away from the board and tools for 1–2 seconds so StudFinder locks a clean baseline before you start.',
+      },
+      {
+        title: 'Sweep a slow grid over both faces',
+        body: 'Glide the phone flat along the board in overlapping passes, then flip the board and repeat. A buried nail shows as a local peak in ΔµT; mark each peak with chalk or painter tape and note which face read stronger — that side is usually closer to the metal.',
+      },
+      {
+        title: 'Pull or punch out every mark, then rescan',
+        body: 'Remove each marked nail or drive it below the surface, then scan the whole board again. A second pass catches broken tips the first pass masked, and only a clean rescan means the board is ready for the sander or saw.',
+      },
+    ],
+    checklist: [
+      'Visual check first: heads, rust stains, filled holes, edges',
+      'MagSafe case off; baseline set away from wood and tools',
+      'Slow overlapping grid on both faces, mark every peak',
+      'Pull or punch out, rescan, and only then sand or saw',
+    ],
+    faqs: [
+      {
+        q: 'Which metals will the iPhone magnetometer miss?',
+        a: 'It reacts to ferromagnetic metal — iron and most steel nails and screws. Aluminum, copper, and brass fasteners do not disturb the field, and some stainless screws register only weakly, so a quiet scan is not proof the board is metal-free.',
+      },
+      {
+        q: 'How deep can it find a broken nail tip?',
+        a: 'There is no fixed depth: signal fades quickly with distance, which is why scanning both faces matters. A tip near the far face may barely register from the front and show clearly from the back.',
+      },
+      {
+        q: 'Can I skip the visual check if the scan is clean?',
+        a: 'No. Treat the scan as a second layer, not a guarantee. Keep eye protection on for sanding and sawing, and stop if a blade or belt hits anything unexpected.',
+      },
+    ],
+  },
 ];
 
 const ZH_CN_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -1121,6 +1177,24 @@ const ZH_CN_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       { q: '带时间戳的照片能保证押金全退吗？', a: '任何照片都保证不了。入住时带时间戳的照片只是让你更容易证明哪些破损原本就有、是什么时候记录的；押金怎么退，还是看合同和当地规定。' },
       { q: '租房验房要打开位置水印吗？', a: '可选，默认关闭。它能把照片和房源地址对应起来，但也会把地址印在你分享的每张图上，所以很多人不开，只靠时间戳加房间备注。' },
       { q: '入住几天后才发现破损怎么办？', a: '一发现就拍，打开时间戳，备注写清位置，当天书面通知房东或中介，让记录时间尽量贴近入住日。' },
+    ],
+  },
+  'find-hidden-nails-reclaimed-wood': {
+    badge: '金属探测 • 旧木找钉',
+    shortTitle: '旧木里找隐藏钉子',
+    title: '旧木板砂磨锯切前，用 iPhone 找隐藏钉子',
+    excerpt: '托盘木、老木板加工前先用 iPhone 磁力计扫一遍，标出每颗钉子，也说清哪些金属它测不到。',
+    steps: [
+      { title: '先刷干净，眼睛看一遍', body: '刷掉浮土，正反面和侧边都看：钉头、锈斑、填过的孔。表面能看到的靠眼睛，磁力计负责埋在里面、断掉或被油漆盖住的。' },
+      { title: '摘磁吸壳，在木板外归零', body: '取下 MagSafe 手机壳和磁吸支架，把手机平举在远离木板和工具的地方停 1–2 秒，让 StudFinder 先锁一个干净的基线。' },
+      { title: '正反面慢速网格扫', body: '手机平贴板面，一道压一道慢慢扫，翻面再来一遍。埋着的钉子会让 ΔµT 出现局部峰值，用粉笔或美纹纸标出来，并记下哪面读数更强——通常那面离金属更近。' },
+      { title: '拔掉或冲沉，再复扫', body: '标出的钉子逐个拔掉或冲到表面以下，然后整块板再扫一遍。复扫能抓到第一遍被掩盖的断钉尖，复扫干净了再上砂磨机或锯。' },
+    ],
+    checklist: ['先目检：钉头、锈斑、填孔、侧边', '摘磁吸壳，远离木板和工具归零', '正反面慢速网格扫，峰值全标出', '拔钉或冲沉后复扫，再加工'],
+    faqs: [
+      { q: '哪些金属 iPhone 磁力计测不到？', a: '它只感应铁磁性金属——铁钉和大多数钢制螺丝。铝、铜、黄铜紧固件不会扰动磁场，有些不锈钢螺丝反应也很弱，所以扫着安静不等于板里没金属。' },
+      { q: '断在里面的钉尖能测多深？', a: '没有固定深度，信号随距离衰减很快，所以正反面都要扫。靠近背面的钉尖从正面可能几乎没反应，翻过来就很明显。' },
+      { q: '扫着干净，可以不目检吗？', a: '不可以。扫描只是第二层保险，不是保证。砂磨锯切照样戴护目镜，刀片或砂带碰到异物立刻停。' },
     ],
   },
 };
@@ -1565,6 +1639,24 @@ const ZH_TW_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       { q: '入住幾天後才發現破損怎麼辦？', a: '一發現就拍，打開時間戳，備註寫清位置，當天書面通知房東或仲介，讓紀錄時間盡量貼近入住日。' },
     ],
   },
+  'find-hidden-nails-reclaimed-wood': {
+    badge: '金屬探測 • 舊木找釘',
+    shortTitle: '舊木裡找隱藏釘子',
+    title: '舊木板砂磨鋸切前，用 iPhone 找隱藏釘子',
+    excerpt: '棧板木、老木板加工前先用 iPhone 磁力計掃一遍，標出每顆釘子，也說清哪些金屬它測不到。',
+    steps: [
+      { title: '先刷乾淨，眼睛看一遍', body: '刷掉浮土，正反面和側邊都看：釘頭、鏽斑、填過的孔。表面看得到的靠眼睛，磁力計負責埋在裡面、斷掉或被油漆蓋住的。' },
+      { title: '摘磁吸殼，在木板外歸零', body: '取下 MagSafe 手機殼和磁吸支架，把手機平舉在遠離木板和工具的地方停 1–2 秒，讓 StudFinder 先鎖一個乾淨的基線。' },
+      { title: '正反面慢速網格掃', body: '手機平貼板面，一道壓一道慢慢掃，翻面再來一遍。埋著的釘子會讓 ΔµT 出現局部峰值，用粉筆或紙膠帶標出來，並記下哪面讀數更強——通常那面離金屬更近。' },
+      { title: '拔掉或沖沉，再複掃', body: '標出的釘子逐個拔掉或沖到表面以下，然後整塊板再掃一遍。複掃能抓到第一遍被掩蓋的斷釘尖，複掃乾淨了再上砂磨機或鋸。' },
+    ],
+    checklist: ['先目檢：釘頭、鏽斑、填孔、側邊', '摘磁吸殼，遠離木板和工具歸零', '正反面慢速網格掃，峰值全標出', '拔釘或沖沉後複掃，再加工'],
+    faqs: [
+      { q: '哪些金屬 iPhone 磁力計測不到？', a: '它只感應鐵磁性金屬——鐵釘和大多數鋼製螺絲。鋁、銅、黃銅緊固件不會擾動磁場，有些不鏽鋼螺絲反應也很弱，所以掃著安靜不等於板裡沒金屬。' },
+      { q: '斷在裡面的釘尖能測多深？', a: '沒有固定深度，訊號隨距離衰減很快，所以正反面都要掃。靠近背面的釘尖從正面可能幾乎沒反應，翻過來就很明顯。' },
+      { q: '掃著乾淨，可以不目檢嗎？', a: '不可以。掃描只是第二層保險，不是保證。砂磨鋸切照樣戴護目鏡，刀片或砂帶碰到異物立刻停。' },
+    ],
+  },
 };
 
 const JA_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -2007,6 +2099,24 @@ const JA_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       { q: '入居数日後に傷を見つけたら？', a: '気づいたらすぐ、タイムスタンプをオンにして場所をメモして撮り、その日のうちに大家や管理会社へ書面で知らせてください。記録が入居日に近いほど有効です。' },
     ],
   },
+  'find-hidden-nails-reclaimed-wood': {
+    badge: '金属探知 • 古材の釘探し',
+    shortTitle: '古材の隠れ釘を探す',
+    title: '古材を削る・切る前にiPhoneで隠れ釘を探す',
+    excerpt: 'パレット材や古材は加工前にiPhoneの磁力計で走査し、釘をマーキング。検知できない金属も明記します。',
+    steps: [
+      { title: '汚れを落とし、まず目で確認', body: '土やほこりを払い、両面と木口の釘頭・錆・埋めた穴を確認します。表面に見えるものは目で、埋まった釘や折れた先、塗装の下は磁力計の担当です。' },
+      { title: '磁気ケースを外し、板の外で基準を取る', body: 'MagSafeケースや磁気マウントを外し、板や工具から離れた場所でiPhoneを水平に1〜2秒静止させ、StudFinderにきれいな基準値を取らせます。' },
+      { title: '両面をゆっくり格子状に走査', body: '板面に沿って重ねながらゆっくり滑らせ、裏返して繰り返します。埋まった釘はΔµTの局所的なピークとして現れます。チョークやテープで印を付け、反応が強い面を記録しましょう。その面が金属に近い側です。' },
+      { title: '抜くか沈めて、再走査', body: '印を付けた釘を抜くか表面より下に沈め、板全体をもう一度走査します。再走査で最初の走査に隠れていた折れ先が見つかります。きれいになってからサンダーや鋸を使いましょう。' },
+    ],
+    checklist: ['目視確認：釘頭・錆・埋め穴・木口', '磁気ケースを外し、板と工具から離れて基準取り', '両面をゆっくり格子走査し、ピークを全て印付け', '抜去・沈め込み後に再走査してから加工'],
+    faqs: [
+      { q: 'iPhoneの磁力計で見つけられない金属は？', a: '反応するのは強磁性金属、つまり鉄釘や大半の鋼製ねじです。アルミ・銅・真鍮の金具は磁場を乱さず、一部のステンレスねじも反応が弱いため、静かな走査結果は金属ゼロの証明にはなりません。' },
+      { q: '折れた釘先はどれくらいの深さまで分かりますか？', a: '固定の深さはありません。信号は距離で急速に弱まるため両面の走査が重要です。裏面近くの釘先は表からほぼ反応せず、裏返すと明確に出ることがあります。' },
+      { q: '走査がきれいなら目視確認は省略できますか？', a: 'できません。走査は第二の確認層であり保証ではありません。研磨・切断時は保護眼鏡を着け、刃やベルトが異物に当たったらすぐ止めてください。' },
+    ],
+  },
 };
 
 const KO_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -2447,6 +2557,24 @@ const KO_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       { q: '타임스탬프 사진이면 보증금을 꼭 돌려받나요?', a: '어떤 사진도 보장하지는 못합니다. 입주 시 타임스탬프 사진은 기존 파손과 기록 시점을 보여주기 쉽게 할 뿐이며, 보증금은 계약과 현지 규정이 결정합니다.' },
       { q: '임대 점검 때 위치 워터마크를 켜야 하나요?', a: '선택 사항이며 기본값은 꺼짐입니다. 사진을 매물 주소와 연결할 수 있지만 공유하는 모든 이미지에 주소가 찍히므로, 많은 세입자는 끄고 타임스탬프와 방 메모만 씁니다.' },
       { q: '입주 며칠 뒤 파손을 발견하면요?', a: '알아차리는 즉시 타임스탬프를 켜고 위치를 메모해 찍은 뒤, 그날 집주인이나 중개인에게 서면으로 알리세요. 기록이 입주일에 가까울수록 좋습니다.' },
+    ],
+  },
+  'find-hidden-nails-reclaimed-wood': {
+    badge: '금속 탐지 • 고재 못 찾기',
+    shortTitle: '고재 속 숨은 못 찾기',
+    title: '고재 샌딩·절단 전 iPhone으로 숨은 못 찾기',
+    excerpt: '파렛트 목재와 고재는 가공 전에 iPhone 자력계로 스캔해 못을 표시하세요. 탐지 못 하는 금속도 알려드립니다.',
+    steps: [
+      { title: '먼지를 털고 먼저 눈으로 확인', body: '흙먼지를 털어내고 양면과 마구리의 못 머리, 녹 자국, 메운 구멍을 확인하세요. 표면에 보이는 것은 눈으로, 묻힌 못·부러진 끝·페인트 아래는 자력계 담당입니다.' },
+      { title: '자석 케이스를 빼고 판 밖에서 기준 잡기', body: 'MagSafe 케이스와 자석 거치대를 제거하고, 판과 공구에서 떨어진 곳에서 iPhone을 평평하게 1–2초 멈춰 StudFinder가 깨끗한 기준값을 잡게 하세요.' },
+      { title: '양면을 천천히 격자로 스캔', body: '판면을 따라 겹치게 천천히 미끄러뜨리고, 뒤집어 반복하세요. 묻힌 못은 ΔµT의 국소 피크로 나타납니다. 분필이나 테이프로 표시하고 반응이 강한 면을 기록하세요. 그쪽이 금속에 가까운 면입니다.' },
+      { title: '빼거나 가라앉힌 뒤 다시 스캔', body: '표시한 못을 빼거나 표면 아래로 가라앉힌 뒤 판 전체를 다시 스캔하세요. 재스캔에서 첫 스캔에 가려졌던 부러진 끝이 드러납니다. 깨끗해진 뒤에 샌더나 톱을 쓰세요.' },
+    ],
+    checklist: ['육안 확인: 못 머리·녹·메운 구멍·마구리', '자석 케이스 제거, 판·공구에서 떨어져 기준 잡기', '양면 천천히 격자 스캔, 피크 전부 표시', '제거·침하 후 재스캔하고 가공'],
+    faqs: [
+      { q: 'iPhone 자력계가 못 찾는 금속은?', a: '반응하는 것은 강자성 금속, 즉 철못과 대부분의 강철 나사입니다. 알루미늄·구리·황동 체결구는 자기장을 흔들지 않고 일부 스테인리스 나사는 반응이 약해, 조용한 스캔이 금속 없음을 보장하지 않습니다.' },
+      { q: '부러진 못 끝은 얼마나 깊이까지 알 수 있나요?', a: '고정된 깊이는 없습니다. 신호는 거리 따라 빠르게 약해지므로 양면 스캔이 중요합니다. 뒷면 가까운 못 끝은 앞면에서 거의 반응이 없다가 뒤집으면 뚜렷해질 수 있습니다.' },
+      { q: '스캔이 깨끗하면 육안 확인을 건너뛰어도 되나요?', a: '안 됩니다. 스캔은 두 번째 확인층일 뿐 보장이 아닙니다. 샌딩·절단 시 보안경을 쓰고, 날이나 벨트가 이물에 닿으면 즉시 멈추세요.' },
     ],
   },
 };
@@ -2892,6 +3020,24 @@ const ES_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       { q: '¿Y si encuentro un daño días después de mudarme?', a: 'Fotografíalo en cuanto lo notes, con la fecha activada y una nota de dónde está, y avisa por escrito al propietario o la agencia ese mismo día para que el registro quede cerca de la mudanza.' },
     ],
   },
+  'find-hidden-nails-reclaimed-wood': {
+    badge: 'Detector • Madera recuperada',
+    shortTitle: 'Clavos ocultos en madera vieja',
+    title: 'Encuentra clavos ocultos en madera recuperada',
+    excerpt: 'Escanea madera de palés y vigas viejas con el magnetómetro del iPhone antes de lijar o serrar, y marca cada clavo.',
+    steps: [
+      { title: 'Limpia la tabla y mira primero', body: 'Cepilla la suciedad y revisa ambas caras y los cantos: cabezas de clavo, manchas de óxido y agujeros tapados. Lo visible lo caza el ojo; el magnetómetro es para lo enterrado, roto o bajo la pintura.' },
+      { title: 'Quita la funda magnética y calibra fuera de la tabla', body: 'Retira la funda MagSafe o el soporte magnético y mantén el iPhone plano, lejos de la tabla y las herramientas, durante 1–2 segundos para que StudFinder fije una base limpia.' },
+      { title: 'Barre en rejilla lenta por ambas caras', body: 'Desliza el teléfono plano sobre la tabla en pasadas solapadas, dale la vuelta y repite. Un clavo enterrado aparece como un pico local de ΔµT; márcalo con tiza o cinta y anota qué cara leyó más fuerte: suele ser la más cercana al metal.' },
+      { title: 'Extrae o hunde cada marca y reescanea', body: 'Saca cada clavo marcado o húndelo bajo la superficie y escanea la tabla entera otra vez. La segunda pasada caza puntas rotas que la primera enmascaró; solo un reescaneo limpio deja la tabla lista para lijar o serrar.' },
+    ],
+    checklist: ['Revisión visual: cabezas, óxido, agujeros, cantos', 'Sin funda MagSafe; base lejos de tabla y herramientas', 'Rejilla lenta en ambas caras, marca cada pico', 'Extrae o hunde, reescanea y luego trabaja'],
+    faqs: [
+      { q: '¿Qué metales no detecta el magnetómetro del iPhone?', a: 'Reacciona al metal ferromagnético: clavos de hierro y la mayoría de tornillos de acero. El aluminio, el cobre y el latón no alteran el campo, y algunos tornillos inoxidables apenas registran, así que un escaneo tranquilo no prueba que no haya metal.' },
+      { q: '¿A qué profundidad encuentra una punta rota?', a: 'No hay una profundidad fija: la señal cae rápido con la distancia, por eso importa escanear ambas caras. Una punta cerca de la cara trasera puede apenas registrarse desde el frente y verse clara por detrás.' },
+      { q: 'Si el escaneo sale limpio, ¿puedo saltarme la revisión visual?', a: 'No. El escaneo es una segunda capa, no una garantía. Usa gafas de protección al lijar y serrar, y para si la hoja o la banda toca algo inesperado.' },
+    ],
+  },
 };
 
 const DE_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -3333,6 +3479,24 @@ const DE_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       { q: 'Garantieren Zeitstempel-Fotos die Kaution zurück?', a: 'Kein Foto garantiert das. Zeitgestempelte Einzugsfotos machen es nur deutlich leichter zu zeigen, welche Schäden schon da waren und wann du sie festgehalten hast; über die Kaution entscheiden Mietvertrag und örtliche Regeln.' },
       { q: 'Soll ich das Standort-Wasserzeichen für die Mietwohnung einschalten?', a: 'Es ist optional und standardmäßig aus. Es kann Fotos mit der Adresse verknüpfen, druckt diese Adresse aber auch auf jedes geteilte Bild, deshalb lassen viele Mieter es aus und nutzen Zeitstempel plus Raumnotizen.' },
       { q: 'Was, wenn ich Schäden erst Tage nach dem Einzug finde?', a: 'Fotografiere sie, sobald du sie bemerkst, mit Zeitstempel und Ortsnotiz, und melde sie Vermieter oder Makler noch am selben Tag schriftlich, damit der Nachweis nah am Einzug liegt.' },
+    ],
+  },
+  'find-hidden-nails-reclaimed-wood': {
+    badge: 'Detektor • Altholz',
+    shortTitle: 'Versteckte Nägel im Altholz',
+    title: 'Versteckte Nägel in Altholz mit dem iPhone finden',
+    excerpt: 'Paletten- und Balkenholz vor dem Schleifen oder Sägen mit dem iPhone-Magnetometer scannen und jeden Nagel markieren.',
+    steps: [
+      { title: 'Brett reinigen und zuerst ansehen', body: 'Schmutz abbürsten und beide Seiten plus Kanten prüfen: Nagelköpfe, Rostflecken, gefüllte Löcher. Sichtbares findet das Auge; das Magnetometer ist für Eingebettetes, Abgebrochenes oder Überlackiertes da.' },
+      { title: 'Magnetische Hülle ab, Basis abseits des Bretts', body: 'MagSafe-Hülle oder Magnethalter entfernen und das iPhone 1–2 Sekunden flach und fern von Brett und Werkzeug halten, damit StudFinder eine saubere Basis setzt.' },
+      { title: 'Beide Seiten langsam im Raster abfahren', body: 'Das Telefon flach in überlappenden Bahnen über das Brett gleiten lassen, wenden und wiederholen. Ein verborgener Nagel zeigt sich als lokaler ΔµT-Peak; mit Kreide oder Tape markieren und notieren, welche Seite stärker las — sie liegt meist näher am Metall.' },
+      { title: 'Jede Markierung ziehen oder versenken, erneut scannen', body: 'Markierte Nägel ziehen oder unter die Oberfläche treiben, dann das ganze Brett erneut scannen. Der zweite Durchgang findet abgebrochene Spitzen, die der erste verdeckte; erst ein sauberer Rescan macht das Brett bereit für Schleifer oder Säge.' },
+    ],
+    checklist: ['Sichtprüfung: Köpfe, Rost, Löcher, Kanten', 'MagSafe-Hülle ab; Basis fern von Brett und Werkzeug', 'Langsames Raster auf beiden Seiten, jeden Peak markieren', 'Ziehen oder versenken, rescannen, dann arbeiten'],
+    faqs: [
+      { q: 'Welche Metalle übersieht das iPhone-Magnetometer?', a: 'Es reagiert auf ferromagnetisches Metall: Eisennägel und die meisten Stahlschrauben. Aluminium, Kupfer und Messing stören das Feld nicht, und manche Edelstahlschrauben registrieren nur schwach — ein ruhiger Scan beweist also kein metallfreies Brett.' },
+      { q: 'Wie tief findet es eine abgebrochene Nagelspitze?', a: 'Es gibt keine feste Tiefe: Das Signal fällt mit der Entfernung schnell ab, deshalb zählen beide Seiten. Eine Spitze nahe der Rückseite meldet sich von vorn kaum und von hinten deutlich.' },
+      { q: 'Kann ich die Sichtprüfung bei sauberem Scan auslassen?', a: 'Nein. Der Scan ist eine zweite Schicht, keine Garantie. Beim Schleifen und Sägen Schutzbrille tragen und stoppen, wenn Blatt oder Band auf Unerwartetes trifft.' },
     ],
   },
 };
@@ -3778,6 +3942,24 @@ const FR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       { q: 'Et si je trouve un dégât quelques jours après l’emménagement ?', a: 'Photographiez-le dès que vous le remarquez, horodatage activé et note de l’endroit, puis prévenez le propriétaire ou l’agence par écrit le jour même pour que la trace reste proche de l’emménagement.' },
     ],
   },
+  'find-hidden-nails-reclaimed-wood': {
+    badge: 'Détecteur • Bois de récupération',
+    shortTitle: 'Clous cachés dans le vieux bois',
+    title: 'Trouver les clous cachés dans le bois ancien',
+    excerpt: 'Scannez palettes et vieilles poutres au magnétomètre de l’iPhone avant ponçage ou sciage, et marquez chaque clou.',
+    steps: [
+      { title: 'Nettoyez la planche et regardez d’abord', body: 'Brossez la saleté et inspectez les deux faces et les chants : têtes de clou, traces de rouille, trous rebouchés. L’œil attrape le visible ; le magnétomètre sert pour l’enfoui, le cassé ou le caché sous la peinture.' },
+      { title: 'Retirez la coque magnétique, base hors planche', body: 'Enlevez la coque MagSafe ou le support magnétique, puis tenez l’iPhone à plat, loin de la planche et des outils, pendant 1–2 secondes pour que StudFinder fixe une base propre.' },
+      { title: 'Balayez lentement en grille, des deux côtés', body: 'Faites glisser le téléphone à plat en passes qui se chevauchent, retournez la planche et recommencez. Un clou enfoui donne un pic local de ΔµT ; marquez-le à la craie ou au ruban et notez la face qui lit le plus fort : c’est souvent la plus proche du métal.' },
+      { title: 'Arrachez ou enfoncez, puis rescanez', body: 'Retirez chaque clou marqué ou enfoncez-le sous la surface, puis rescanez toute la planche. La deuxième passe attrape les pointes cassées masquées par la première ; seul un rescan propre rend la planche prête à poncer ou scier.' },
+    ],
+    checklist: ['Contrôle visuel : têtes, rouille, trous, chants', 'Coque MagSafe retirée ; base loin de la planche', 'Grille lente des deux côtés, chaque pic marqué', 'Arracher ou enfoncer, rescanner, puis travailler'],
+    faqs: [
+      { q: 'Quels métaux le magnétomètre de l’iPhone ne voit-il pas ?', a: 'Il réagit au métal ferromagnétique : clous en fer et la plupart des vis en acier. L’aluminium, le cuivre et le laiton ne perturbent pas le champ, et certaines vis inox réagissent à peine ; un scan calme ne prouve donc pas l’absence de métal.' },
+      { q: 'À quelle profondeur trouve-t-il une pointe cassée ?', a: 'Aucune profondeur fixe : le signal chute vite avec la distance, d’où l’intérêt des deux faces. Une pointe près de la face arrière peut à peine réagir de face et nettement de dos.' },
+      { q: 'Scan propre : puis-je sauter le contrôle visuel ?', a: 'Non. Le scan est une deuxième couche, pas une garantie. Portez des lunettes de protection pour poncer et scier, et arrêtez si la lame ou la bande touche un obstacle.' },
+    ],
+  },
 };
 
 const PT_BR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
@@ -4219,6 +4401,24 @@ const PT_BR_OVERRIDES: Partial<Record<GuideSlug, LocalizedGuideOverride>> = {
       { q: 'Fotos com data garantem a caução de volta?', a: 'Nenhuma foto garante isso. Fotos datadas da entrada só tornam bem mais fácil mostrar quais danos já existiam e quando você os registrou; o contrato e as regras locais decidem a caução.' },
       { q: 'Devo ligar a marca de localização no aluguel?', a: 'É opcional e vem desligada. Ela pode ligar as fotos ao endereço, mas também imprime esse endereço em cada imagem compartilhada, então muitos inquilinos deixam desligada e usam data e hora com anotações por cômodo.' },
       { q: 'E se eu encontrar um dano dias depois da mudança?', a: 'Fotografe assim que notar, com data e hora ligadas e anotação do local, e avise o locador ou a imobiliária por escrito no mesmo dia, para o registro ficar perto da mudança.' },
+    ],
+  },
+  'find-hidden-nails-reclaimed-wood': {
+    badge: 'Detector • Madeira reaproveitada',
+    shortTitle: 'Pregos escondidos na madeira velha',
+    title: 'Ache pregos escondidos em madeira reaproveitada',
+    excerpt: 'Escaneie madeira de palete e vigas velhas com o magnetômetro do iPhone antes de lixar ou serrar e marque cada prego.',
+    steps: [
+      { title: 'Limpe a tábua e olhe primeiro', body: 'Escove a sujeira e confira os dois lados e as bordas: cabeças de prego, manchas de ferrugem e furos tapados. O olho pega o visível; o magnetômetro é para o enterrado, quebrado ou sob a tinta.' },
+      { title: 'Tire a capa magnética e calibre fora da tábua', body: 'Remova a capa MagSafe ou o suporte magnético e segure o iPhone plano, longe da tábua e das ferramentas, por 1–2 segundos para o StudFinder fixar uma base limpa.' },
+      { title: 'Varra em grade lenta dos dois lados', body: 'Deslize o telefone plano em passadas sobrepostas, vire a tábua e repita. Um prego enterrado aparece como pico local de ΔµT; marque com giz ou fita e anote qual lado leu mais forte — costuma ser o mais perto do metal.' },
+      { title: 'Arranque ou afunde e reescaneie', body: 'Tire cada prego marcado ou afunde abaixo da superfície e escaneie a tábua inteira de novo. A segunda passada pega pontas quebradas que a primeira mascarou; só um reescaneamento limpo libera a tábua para lixar ou serrar.' },
+    ],
+    checklist: ['Inspeção visual: cabeças, ferrugem, furos, bordas', 'Sem capa MagSafe; base longe da tábua e ferramentas', 'Grade lenta dos dois lados, marque cada pico', 'Arranque ou afunde, reescaneie e só então trabalhe'],
+    faqs: [
+      { q: 'Quais metais o magnetômetro do iPhone não detecta?', a: 'Ele reage a metal ferromagnético: pregos de ferro e a maioria dos parafusos de aço. Alumínio, cobre e latão não alteram o campo, e alguns parafusos inoxidáveis registram pouco, então um escaneamento tranquilo não prova ausência de metal.' },
+      { q: 'Até que profundidade ele acha uma ponta quebrada?', a: 'Não há profundidade fixa: o sinal cai rápido com a distância, por isso os dois lados importam. Uma ponta perto do verso pode mal registrar pela frente e aparecer clara por trás.' },
+      { q: 'Escaneamento limpo dispensa a inspeção visual?', a: 'Não. O escaneamento é uma segunda camada, não uma garantia. Use óculos de proteção ao lixar e serrar e pare se a lâmina ou a cinta tocar algo inesperado.' },
     ],
   },
 };
